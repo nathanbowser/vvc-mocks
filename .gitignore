@@ -1,0 +1,6 @@
+reference/
+.DS_Store
+.claude/settings.local.json
+
+# Private notes and drafts: the repo is public on GitHub Pages
+docs/email-*.md

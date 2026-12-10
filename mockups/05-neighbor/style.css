@@ -1,0 +1,219 @@
+/* Direction 5: Neighbor
+   Photo- and people-led, warm and approachable. The signup is the first thing
+   you can do. Keeps VVC's existing logo. Closest to a stock Squarespace layout,
+   so it's the easiest for volunteers to keep looking right. */
+
+:root {
+  --cream: #fffaf2;
+  --sand: #f3eadb;
+  --forest: #2e5a45;
+  --forest-deep: #1f3f30;
+  --marigold: #e9a83a;
+  --ink: #23271f;
+  --ink-soft: #5b6056;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Nunito Sans", system-ui, sans-serif;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 18px/1.6 var(--sans);
+}
+a { color: inherit; }
+img { max-width: 100%; }
+.tbc { color: #a4561a; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; }
+h2 { margin: 0 0 14px; font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--forest-deep); }
+
+.eyebrow {
+  margin: 0 0 8px;
+  font: 800 0.75rem/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.text-link { font-weight: 800; color: var(--forest); text-underline-offset: 4px; }
+.text-link::after { content: " →"; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+.logo img { display: block; width: 110px; height: auto; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-weight: 700; font-size: 0.95rem; }
+.site-header nav a { text-decoration: none; }
+.nav-donate { padding: 8px 18px; border-radius: 999px; background: var(--marigold); }
+
+/* Hero: photo with a card on top (stacked on phones) */
+.hero { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.hero__card {
+  position: relative;
+  margin: -60px 12px 0;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(31, 63, 48, 0.16);
+}
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--forest-deep); }
+.hero__sub { margin: 10px 0 22px; font-size: 1.15rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .hero__photo { aspect-ratio: 16 / 8; }
+  .hero__card { position: absolute; left: 56px; bottom: 40px; width: 470px; margin: 0; }
+}
+
+.signup label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
+.signup__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1.5px solid #cfd6cc;
+  border-radius: 12px;
+  background: var(--cream);
+  font: inherit;
+  font-size: 1rem;
+}
+.signup .signup__zip { flex: 0 1 100px; }
+.signup button, .btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fff;
+  font: 800 1rem var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.hero .signup button { width: 100%; }
+.signup__row button { margin-top: 0; }
+
+/* Household cost */
+.household {
+  display: grid;
+  gap: 28px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+}
+.household__text p { margin: 0 0 14px; }
+@media (min-width: 900px) { .household { grid-template-columns: 0.9fr 1.1fr; align-items: center; } }
+
+.bill {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 2px 0 #eadfcb, 0 12px 30px rgba(31, 63, 48, 0.08);
+}
+.bill .vvc-chart {
+  --chart-ink: #23271f;
+  --chart-muted: #5b6056;
+  --chart-bar: #2e5a45;
+  --chart-grid: #ece6da;
+  --chart-surface: #ffffff;
+  --chart-bar-height: 28;
+}
+.bill .vvc-chart__title { font: 700 1.15rem var(--serif); color: var(--forest-deep); }
+
+/* Latest update */
+.update { max-width: 1160px; margin: 0 auto; padding: 24px 20px 56px; }
+.update__card { padding: 30px 26px; border-radius: var(--radius); background: var(--sand); }
+.update h2 { font-size: clamp(1.4rem, 3.2vw, 2rem); }
+.quote { display: flex; gap: 16px; align-items: flex-start; margin: 8px 0 18px; }
+.avatar { flex: 0 0 64px; height: 64px; padding: 0; border-radius: 50%; font-size: 10px; color: var(--forest); }
+.quote blockquote { margin: 0; }
+.quote p { margin: 0 0 6px; font: 500 1.2rem/1.45 var(--serif); }
+.quote footer { font-size: 0.9rem; color: var(--ink-soft); }
+
+/* People */
+.people { max-width: 1160px; margin: 0 auto; padding: 24px 20px 56px; text-align: center; }
+.people__intro { max-width: 52ch; margin: 0 auto 28px; color: var(--ink-soft); }
+.people__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) { .people__grid { grid-template-columns: repeat(4, 1fr); } }
+.people li b { display: block; margin-top: 10px; font-family: var(--serif); font-size: 1.1rem; }
+.people li span { font-size: 0.9rem; color: var(--ink-soft); }
+.portrait { aspect-ratio: 1; border-radius: 50%; color: var(--forest); background: var(--sand); }
+
+/* Photo strip */
+.strip {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 10px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.strip img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; }
+@media (max-width: 600px) {
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip img:first-child { grid-column: 1 / -1; }
+  .strip img { height: 180px; }
+}
+
+/* More */
+.more { max-width: 1160px; margin: 0 auto; padding: 56px 20px; }
+.more__grid { display: grid; gap: 18px; }
+@media (min-width: 760px) { .more__grid { grid-template-columns: 1fr 1fr; } }
+.tile {
+  display: block;
+  padding: 24px;
+  border: 1.5px solid #e6dccb;
+  border-radius: var(--radius);
+  background: #fff;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(31, 63, 48, 0.1); }
+.tile h3 { margin: 0 0 8px; font-size: 1.35rem; color: var(--forest-deep); }
+.tile p:last-child { margin: 0; color: var(--ink-soft); }
+
+/* Donate */
+.donate { padding: 0 20px 56px; }
+.donate__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 44px 32px;
+  border-radius: var(--radius);
+  background: var(--marigold);
+  text-align: center;
+}
+.donate h2 { max-width: 26ch; margin: 0 auto 18px; color: var(--ink); }
+.donate .btn { background: var(--forest-deep); padding: 15px 40px; font-size: 1.05rem; }
+
+/* Footer */
+.site-footer { padding: 40px 20px 28px; background: var(--forest-deep); color: #fff; }
+.footer__grid { display: grid; gap: 24px; max-width: 1160px; margin: 0 auto; }
+@media (min-width: 860px) { .footer__grid { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+.site-footer p { margin: 0; }
+.signup--footer button { background: var(--marigold); color: var(--ink); }
+.paid-for { max-width: 1160px; margin: 28px auto 0 !important; font-size: 0.78rem; opacity: 0.75; }

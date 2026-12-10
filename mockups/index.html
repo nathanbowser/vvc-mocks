@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Five design directions · Victor Valley Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=IBM+Plex+Sans+Condensed:wght@700&family=Playfair+Display:wght@900&family=Archivo:wdth,wght@62..125,900&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f5f5f2;
+    color: #1d1d1b;
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; }
+  .intro { max-width: 62ch; margin: 0 0 12px; color: #4a4a46; }
+  .note {
+    margin: 18px 0 32px;
+    padding: 12px 16px;
+    border-left: 4px solid #c9a227;
+    background: #fff;
+    font-size: 0.92rem;
+  }
+  .note p { margin: 0 0 6px; }
+  .note p:last-child { margin: 0; }
+  ol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: d; }
+  li { counter-increment: d; }
+  .dir {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    border: 1px solid #ddddd6;
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .dir:hover, .dir:focus-visible { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1); transform: translateY(-1px); }
+  @media (min-width: 700px) { .dir { grid-template-columns: 240px 1fr; } }
+
+  /* A small "swatch" in each direction's own colors and display type. */
+  .swatch { display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 18px; }
+  .swatch__name { font-size: 2rem; line-height: 1; }
+  .swatch__chips { display: flex; gap: 6px; }
+  .swatch__chips span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); }
+
+  .s1 { background: #f3ead6; color: #2f3e5c; }
+  .s1 .swatch__name { font-family: "Yellowtail", cursive; color: #d4462a; font-size: 2.4rem; }
+  .s2 { background: #fbfaf6; color: #1c1c1a; background-image: repeating-linear-gradient(#fbfaf6 0 27px, #e4ecf2 27px 28px); }
+  .s2 .swatch__name { font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 700; text-transform: uppercase; font-size: 1.7rem; }
+  .s3 { background: #f5f2ea; color: #161616; border-bottom: 4px double #161616; }
+  .s3 .swatch__name { font-family: "Playfair Display", serif; font-weight: 900; }
+  .s4 { background: #ffffff; color: #141414; border-bottom: 1px solid #e4e4df; }
+  .s4 .swatch__name { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 62%; font-size: 3rem; }
+  .s5 { background: #fffaf2; color: #1f3f30; }
+  .s5 .swatch__name { font-family: "Fraunces", serif; font-weight: 700; }
+
+  .body { padding: 18px 20px; }
+  .body h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .body h2::before { content: counter(d) ". "; color: #8a8a84; }
+  .body p { margin: 0 0 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: #5d5d58; }
+  .fit { padding: 2px 8px; border-radius: 999px; background: #eef3ea; color: #2c5a2e; }
+  .fit--care { background: #fbf1dc; color: #7a5310; }
+  .open { margin-top: 10px; font-weight: 700; font-size: 0.9rem; }
+  .open::after { content: " →"; }
+
+  h2.section { margin: 40px 0 10px; font-size: 1.25rem; }
+  .questions { margin: 0; padding-left: 20px; }
+  .questions li { margin-bottom: 6px; }
+  footer { margin-top: 40px; font-size: 0.82rem; color: #6b6b66; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Victor Valley Collective: five design directions</h1>
+  <p class="intro">Five different ideas for what the VVC homepage could feel like. They aren’t five color options for one layout: each has its own personality, type, layout and way of showing the numbers. Open each on your phone as well as a computer, since most visitors will arrive from Facebook and Instagram.</p>
+
+  <div class="note">
+    <p><b>Every mockup uses VVC’s real content</b>: the headline, the sewer rate story, the latest update, an email signup and a donate ask. Signup and donate buttons don’t do anything yet.</p>
+    <p><b>The numbers are placeholders until checked.</b> The sewer chart uses VVC’s published figures. The newest rate ($63.01) is our own subtraction of the announced $35.49 cut and is marked as not confirmed.</p>
+  </div>
+
+  <ol>
+    <li>
+      <a class="dir" href="01-screenprint/index.html">
+        <div class="swatch s1"><span class="swatch__name">Screen-print Valley</span><span class="swatch__chips"><span style="background:#f3ead6"></span><span style="background:#2f3e5c"></span><span style="background:#d4462a"></span></span></div>
+        <div class="body">
+          <h2>Screen-print Valley</h2>
+          <p>Warm and local, like a hand-pulled poster: cream paper, navy and tomato ink, script lettering, and simple hand-drawn line art. The humor lives in the drawings; the numbers stay plain.</p>
+          <div class="meta"><span class="fit">Squarespace: custom CSS + artwork</span><span>Needs: a local illustrator for final art</span></div>
+          <p class="open">Open direction 1</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="dir" href="02-public-record/index.html">
+        <div class="swatch s2"><span class="swatch__name">Public Record</span><span class="swatch__chips"><span style="background:#fbfaf6"></span><span style="background:#1c1c1a"></span><span style="background:#b8392b"></span><span style="background:#f6e27a"></span></span></div>
+        <div class="body">
+          <h2>Public Record</h2>
+          <p>An annotated audit file: ruled paper, footnoted sources in the margin, highlighted key figures. Built to say “check our work,” which is the strongest answer to critics.</p>
+          <div class="meta"><span class="fit">Squarespace: custom CSS only</span><span>Needs: a source link for every figure</span></div>
+          <p class="open">Open direction 2</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="dir" href="03-dispatch/index.html">
+        <div class="swatch s3"><span class="swatch__name">Valley Dispatch</span><span class="swatch__chips"><span style="background:#f5f2ea"></span><span style="background:#161616"></span><span style="background:#1f5a8a"></span></span></div>
+        <div class="body">
+          <h2>Valley Dispatch</h2>
+          <p>A small-town front page: a nameplate with signup and donate in the corners, the latest update as the lead story, dated briefs below. Feels like the valley’s own paper.</p>
+          <div class="meta"><span class="fit fit--care">Squarespace: custom CSS; columns need care</span><span>Needs: regular dated updates</span></div>
+          <p class="open">Open direction 3</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="dir" href="04-one-number/index.html">
+        <div class="swatch s4"><span class="swatch__name">$98.50</span><span class="swatch__chips"><span style="background:#ffffff"></span><span style="background:#141414"></span><span style="background:#0f766e"></span></span></div>
+        <div class="body">
+          <h2>One Number</h2>
+          <p>A bold, clean campaign poster: black, white and a single accent color (teal for now; try others with the picker at the top). One big number per screen, each panel ready to post as an Instagram card, so the site and social look like one thing.</p>
+          <div class="meta"><span class="fit">Squarespace: custom CSS; full-width sections are built in</span><span>Needs: strong, verified numbers</span></div>
+          <p class="open">Open direction 4</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="dir" href="05-neighbor/index.html">
+        <div class="swatch s5"><span class="swatch__name">Neighbor</span><span class="swatch__chips"><span style="background:#fffaf2"></span><span style="background:#2e5a45"></span><span style="background:#e9a83a"></span></span></div>
+        <div class="body">
+          <h2>Neighbor</h2>
+          <p>Warm, photo-led and people-first: valley photos, the founding members’ faces, “what it costs your household,” and the signup as the very first thing you see. Keeps the current logo.</p>
+          <div class="meta"><span class="fit">Squarespace: closest to a stock template</span><span>Needs: portraits of founding members</span></div>
+          <p class="open">Open direction 5</p>
+        </div>
+      </a>
+    </li>
+  </ol>
+
+  <h2 class="section">What to react to</h2>
+  <ol class="questions" style="list-style: decimal; display: block;">
+    <li>Which one feels most like VVC? Which feels least like you?</li>
+    <li>Which would you be proudest to share on Facebook?</li>
+    <li>Is there a piece of one you’d want in another, such as the footnotes from Public Record or the photos from Neighbor?</li>
+    <li>Does any of them feel too playful, or too serious, for the subject?</li>
+  </ol>
+
+  <footer>Mockups prepared for the Victor Valley Collective board. Not the live site. Photos are from the current VVC website.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mockup 1 · Screen-print Valley · Victor Valley Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Josefin+Sans:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../charts/lib/chart.css">
+<link rel="stylesheet" href="../shared/mockup.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mockup-strip">
+  <span><b>Design direction 1 of 5: Screen-print Valley</b> · Mockup, not the live site · <a href="../index.html">All directions</a></span>
+  <span class="mockup-strip__fit">Squarespace: custom CSS + uploaded artwork</span>
+</div>
+
+<!-- Line-art wobble, so drawings look hand-pulled rather than vector-perfect. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+  </filter>
+</svg>
+
+<header class="site-header">
+  <a class="wordmark" href="#">
+    <span class="wordmark__script">Victor Valley</span>
+    <span class="wordmark__caps">Collective · Teton Valley, Idaho</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#issues">Issues</a>
+    <a href="#">Vote</a>
+    <a href="#">News</a>
+    <a href="#">Resources</a>
+    <a class="btn btn--small" href="#donate">Donate</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__text">
+      <h1><span class="caps">Holding local government</span> <span class="script">Accountable.</span></h1>
+      <p class="hero__sub">Electing leaders who serve the community first.</p>
+
+      <form class="signup" data-mock>
+        <label for="hero-email" class="caps caps--small">Sign up for updates on issues, actions, and elections</label>
+        <div class="signup__row">
+          <input id="hero-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <input type="text" inputmode="numeric" placeholder="ZIP" aria-label="ZIP code, optional" autocomplete="postal-code" class="signup__zip">
+          <button class="btn" type="submit">Sign me up</button>
+        </div>
+      </form>
+    </div>
+
+    <figure class="hero__art" aria-hidden="true">
+      <!-- Original line art: the Teton skyline and a manhole cover with a price tag. -->
+      <svg viewBox="0 0 420 300" class="lineart">
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="330" cy="62" r="26" class="tomato"/>
+          <path d="M10 190 L70 120 L95 140 L150 52 L172 82 L190 30 L215 92 L240 70 L290 135 L320 115 L410 190"/>
+          <path d="M150 52 L158 90 M190 30 L196 70 M172 82 L180 104" />
+          <path d="M10 214 C80 200 140 222 210 208 C280 196 340 218 410 206"/>
+          <path d="M40 214 l12 -34 l12 34 z M52 180 v-6 M44 200 h16"/>
+          <path d="M372 210 l10 -28 l10 28 z M382 182 v-6"/>
+          <ellipse cx="210" cy="252" rx="70" ry="20"/>
+          <ellipse cx="210" cy="250" rx="54" ry="13"/>
+          <path d="M170 248 h80 M178 242 h64 M184 256 h52"/>
+          <path d="M268 238 C290 220 300 212 318 214" />
+          <path d="M318 200 l40 -6 l8 28 l-40 6 z"/>
+          <circle cx="325" cy="210" r="3"/>
+          <path d="M338 208 l4 12 M346 204 l5 16" class="tomato"/>
+        </g>
+      </svg>
+      <figcaption>Placeholder line art. Custom illustration by a local artist would go here.</figcaption>
+    </figure>
+  </section>
+
+  <section class="issue" id="issues">
+    <div class="issue__head">
+      <p class="script script--section">Did you know?</p>
+      <h2 class="caps">Victor sewer rates</h2>
+    </div>
+    <div class="issue__body">
+      <div class="issue__text">
+        <p>In October 2024, the City of Victor raised monthly sewer rates from $61.04 to $98.50, citing cost increases from its wastewater partnership with the City of Driggs.</p>
+        <p>Two years later, that justification has not held up. After more than a year of public scrutiny, the city announced it will reduce monthly sewer fees by $35.49 per household.</p>
+        <a class="link-arrow" href="#">Read the full breakdown</a>
+      </div>
+      <div class="card card--chart">
+        <div data-chart="sewer-rate"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest">
+    <div class="ticket">
+      <p class="caps caps--small">Latest update · <span class="tbc">Date to confirm</span></p>
+      <h2>Sustained citizen pressure leads to reduced monthly sewer fees in Victor</h2>
+      <blockquote>
+        <p>“This rate cut shouldn’t be treated as a favor from City Hall, it’s an overdue correction.”</p>
+        <footer>Cindy Riegel, Victor Valley Collective</footer>
+      </blockquote>
+      <a class="link-arrow" href="#">Read the press release</a>
+    </div>
+  </section>
+
+  <section class="more">
+    <h2 class="caps">More we’ve dug up</h2>
+    <div class="more__grid">
+      <article class="card">
+        <svg viewBox="0 0 80 60" class="icon lineart" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8 v44 M18 16 h44 M18 16 l-10 20 h20 z M62 16 l-10 20 h20 z M28 52 h24"/></g></svg>
+        <h3>WWTP legal expenses</h3>
+        <p>Did you know the City of Victor spent over $350,000 in outside legal fees for the push to get land, proper zoning, and funding for a wastewater treatment plant in Victor?</p>
+        <a class="link-arrow" href="#">Read more</a>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 80 60" class="icon lineart" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="28" r="16"/><path d="M46 40 l16 14"/><path d="M28 22 h12 M28 28 h12 M28 34 h8"/></g></svg>
+        <h3>Interest earned</h3>
+        <p>Did you know that in 2024 and 2025, the City of Victor moved hundreds of thousands of dollars from its Water and Sewer Enterprise Funds to its General Fund?</p>
+        <a class="link-arrow" href="#">Read more</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="donate" id="donate">
+    <div class="donate__inner">
+      <p class="script script--section">Chip in</p>
+      <h2>Every dollar goes toward electing leaders who put this community first.</h2>
+      <a class="btn btn--cream" href="#">Donate</a>
+    </div>
+    <div class="placeholder donate__art">Custom illustration: local scene, single color</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer__grid">
+    <form class="signup signup--footer" data-mock>
+      <label for="foot-email" class="caps caps--small">Get updates by email</label>
+      <div class="signup__row">
+        <input id="foot-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn" type="submit">Sign up</button>
+      </div>
+    </form>
+    <div>
+      <p class="caps caps--small">Founding members</p>
+      <p>Carol Nowakowski, Chair<br>Paul Merrill, Treasurer<br>Cindy Riegel<br>Marcia LeMire</p>
+    </div>
+    <div>
+      <p class="caps caps--small">Contact</p>
+      <p><a href="mailto:victorvalleycollective@gmail.com">VictorValleyCollective@gmail.com</a></p>
+      <p><a href="https://www.facebook.com/profile.php?id=61592229226685">Facebook</a> · <a href="https://www.instagram.com/vvc_83455">Instagram</a></p>
+    </div>
+  </div>
+  <p class="paid-for">Paid for by Victor Valley Collective. Not authorized by any candidate or candidate’s committee.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="../../data/sewer-rate.js"></script>
+<script src="../../charts/sewer-rate/chart.js"></script>
+<script src="../shared/mockup.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* Direction 2: Public Record
+   An annotated audit file. Ruled paper, margin footnotes, highlighter on the key
+   number, a rubber stamp. The chart is the hero and every figure cites a source. */
+
+:root {
+  --paper: #fbfaf6;
+  --ink: #1c1c1a;
+  --ink-soft: #55534d;
+  --rule: #d9d5ca;
+  --ledger: #e4ecf2;
+  --margin-red: #b8392b;
+  --highlight: #f6e27a;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --head: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #ecebe5;
+  color: var(--ink);
+  font: 18px/1.6 var(--serif);
+}
+
+a { color: inherit; text-decoration-color: var(--margin-red); text-underline-offset: 3px; }
+
+.label {
+  display: block;
+  margin: 0 0 10px;
+  font: 600 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tbc { color: var(--margin-red); font-family: var(--mono); font-size: 0.85em; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: baseline;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 24px 14px;
+}
+.brand { text-decoration: none; }
+.brand__name { display: block; font: 700 1.4rem/1.1 var(--head); text-transform: uppercase; letter-spacing: 0.02em; }
+.brand__meta { display: block; margin-top: 4px; font: 0.68rem/1.4 var(--mono); color: var(--ink-soft); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font: 600 0.78rem/1 var(--mono); text-transform: uppercase; }
+.site-header nav a { text-decoration: none; padding: 6px 0; }
+.nav-donate { padding: 6px 10px !important; background: var(--ink); color: var(--paper); }
+
+/* The document sheet */
+.doc {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 30px rgba(0, 0, 0, 0.06);
+  /* Red margin line, as on a legal pad. */
+  background-image: linear-gradient(to right, transparent 46px, rgba(184, 57, 43, 0.35) 46px, rgba(184, 57, 43, 0.35) 47px, transparent 47px);
+}
+.doc > section { padding: 36px 24px 36px 64px; }
+.rule-top { border-top: 1px solid var(--rule); }
+.doc > section:first-child { border-top: 0; }
+
+h1, h2 { font-family: var(--head); font-weight: 700; line-height: 1.1; }
+h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); text-transform: uppercase; letter-spacing: -0.01em; }
+h2 { margin: 0 0 14px; font-size: clamp(1.5rem, 3.6vw, 2rem); }
+sup { font: 600 0.65em/0 var(--mono); }
+sup a { text-decoration: none; color: var(--margin-red); padding: 0 1px; }
+mark { background: linear-gradient(transparent 15%, var(--highlight) 15%, var(--highlight) 85%, transparent 85%); color: inherit; padding: 0 2px; }
+
+/* Hero */
+.hero { display: grid; gap: 32px; }
+.hero__main { position: relative; }
+.hero__sub { margin: 10px 0 18px; font-size: 1.25rem; font-style: italic; }
+.hero__intro { margin: 0; max-width: 46ch; color: var(--ink-soft); }
+.stamp {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  padding: 6px 12px;
+  border: 3px double var(--margin-red);
+  border-radius: 4px;
+  color: var(--margin-red);
+  font: 600 0.8rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  opacity: 0.8;
+}
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.25fr 1fr; align-items: start; }
+}
+
+/* Key figures: a ledger card */
+.figures {
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: repeating-linear-gradient(var(--paper) 0 35px, var(--ledger) 35px 36px);
+}
+.figures dl { margin: 0; }
+.figures dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.figures dt { font-size: 0.88rem; color: var(--ink-soft); }
+.figures dd { margin: 0; font: 600 1rem/1.2 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.figures__status { margin: 10px 0 0; font: italic 0.8rem/1.4 var(--serif); color: var(--ink-soft); }
+
+/* Signup */
+.signup-row { background: #f4f2ea; }
+.signup__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  font: 0.95rem var(--mono);
+}
+.signup .signup__zip { flex: 0 1 110px; }
+.signup button {
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.85rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+/* Finding with margin notes */
+.finding { display: grid; gap: 24px; }
+.finding__main p { max-width: 62ch; }
+.notes {
+  margin: 0;
+  padding: 14px 0 0 20px;
+  border-top: 1px solid var(--rule);
+  font: 0.78rem/1.5 var(--mono);
+  color: var(--ink-soft);
+}
+.notes li { margin-bottom: 10px; }
+.notes li::marker { color: var(--margin-red); font-weight: 600; }
+.notes li:target { background: var(--highlight); }
+@media (min-width: 900px) {
+  .finding { grid-template-columns: 1fr 230px; }
+  .notes { padding-top: 64px; border-top: 0; border-left: 1px solid var(--rule); padding-left: 32px; }
+}
+
+.exhibit {
+  margin: 28px 0 0;
+  padding: 18px;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.exhibit .vvc-chart {
+  --chart-ink: #1c1c1a;
+  --chart-muted: #55534d;
+  --chart-bar: #1c1c1a;
+  --chart-grid: #e4e1d8;
+  --chart-surface: #ffffff;
+  --chart-bar-height: 22;
+  font-family: var(--mono);
+}
+.exhibit .vvc-chart__title { font-family: var(--head); font-size: 1.05rem; }
+
+/* Docket entry */
+.entry { display: grid; gap: 8px 28px; }
+.entry__date { margin: 0; font: 600 0.85rem var(--mono); }
+.entry h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+.entry p { margin: 0 0 14px; }
+.entry blockquote { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--margin-red); background: #f4f2ea; font-style: italic; }
+.entry blockquote span { display: block; margin-top: 6px; font: normal 0.78rem var(--mono); color: var(--ink-soft); }
+@media (min-width: 760px) { .entry { grid-template-columns: 160px 1fr; } }
+
+/* Index of findings */
+.index__table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.index__table th { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); text-align: left; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); }
+.index__table td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.index__table td:first-child { font-family: var(--mono); color: var(--margin-red); }
+.index__table .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+@media (max-width: 520px) {
+  .index__table th:last-child, .index__table td:last-child { display: none; }
+}
+
+/* Donate: a contribution slip */
+.donate { display: grid; gap: 28px; }
+.donate h2 { max-width: 24ch; }
+.slip { padding: 18px; border: 1px dashed var(--ink); background: #fff; }
+.slip__amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.slip__amounts a {
+  padding: 10px 0;
+  border: 1px solid var(--ink);
+  font: 600 0.95rem var(--mono);
+  text-align: center;
+  text-decoration: none;
+}
+.slip__amounts a:hover { background: var(--highlight); }
+.slip__go {
+  display: block;
+  padding: 12px;
+  background: var(--margin-red);
+  color: #fff;
+  font: 600 0.9rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+}
+.slip__fine { margin: 8px 0 0; font: 0.72rem var(--mono); color: var(--ink-soft); }
+@media (min-width: 900px) { .donate { grid-template-columns: 1.25fr 1fr; align-items: center; } }
+
+/* Footer */
+.site-footer { max-width: 1080px; margin: 0 auto; padding: 32px 24px; font-size: 0.95rem; }
+.footer__grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr 1.2fr; } }
+.site-footer p { margin: 0; }
+.paid-for { margin-top: 28px !important; font: 0.72rem var(--mono); color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  .doc { background-image: none; }
+  .doc > section { padding: 28px 18px; }
+  .stamp { position: static; display: inline-block; margin-bottom: 14px; }
+}

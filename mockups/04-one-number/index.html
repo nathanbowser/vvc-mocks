@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mockup 4 · One Number · Victor Valley Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../charts/lib/chart.css">
+<link rel="stylesheet" href="../shared/mockup.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mockup-strip">
+  <span><b>Design direction 4 of 5: One Number</b> · Mockup, not the live site · <a href="../index.html">All directions</a></span>
+  <span class="mockup-strip__fit">Squarespace: custom CSS; full-width sections are native</span>
+  <!-- Mockup only: lets the board compare accent colors. Not part of the design. -->
+  <label class="accent-picker">Accent
+    <select id="accent">
+      <option value="teal">Teal</option>
+      <option value="forest">Forest green</option>
+      <option value="brick">Brick</option>
+      <option value="blue">Blue</option>
+      <option value="black">None (black and white)</option>
+    </select>
+  </label>
+</div>
+
+<header class="site-header">
+  <a class="wordmark" href="#">VVC<span>Victor Valley Collective · Teton Valley, Idaho</span></a>
+  <nav aria-label="Main">
+    <a href="#numbers">Issues</a>
+    <a href="#">Vote</a>
+    <a href="#">News</a>
+    <a href="#">Resources</a>
+    <a class="nav-donate" href="#donate">Donate</a>
+  </nav>
+</header>
+
+<main>
+  <section class="panel panel--white hero">
+    <div class="panel__inner">
+      <h1>Holding Local Government Accountable.</h1>
+      <p class="hero__sub">Electing leaders who serve the community first.</p>
+      <form class="signup" data-mock>
+        <label for="hero-email">Sign up for updates on issues, actions, and elections</label>
+        <div class="signup__row">
+          <input id="hero-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <input type="text" inputmode="numeric" placeholder="ZIP" aria-label="ZIP code, optional" autocomplete="postal-code" class="signup__zip">
+          <button type="submit">Sign me up</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel panel--mist" id="numbers">
+    <div class="panel__inner number">
+      <p class="number__kicker">Victor sewer rate, per month, from Oct 1, 2024</p>
+      <p class="number__big">$98.50</p>
+      <p class="number__context">Up from $61.04, a 61% increase. The city cited cost increases from Driggs that never materialized.</p>
+      <span class="card-tag">Also an Instagram card</span>
+    </div>
+  </section>
+
+  <section class="panel panel--ink">
+    <div class="panel__inner number">
+      <p class="number__kicker">Latest update · <span class="tbc">date to confirm</span></p>
+      <p class="number__big">−$35.49</p>
+      <p class="number__context">The monthly cut the City of Victor announced after more than a year of public scrutiny.</p>
+      <blockquote>“This rate cut shouldn’t be treated as a favor from City Hall, it’s an overdue correction.” <span>Cindy Riegel, VVC</span></blockquote>
+      <a class="btn btn--accent" href="#">Read the press release</a>
+      <span class="card-tag">Also an Instagram card</span>
+    </div>
+  </section>
+
+  <section class="panel panel--white panel--chart">
+    <div class="panel__inner panel__inner--chart">
+      <h2>The whole story in three bars</h2>
+      <div data-chart="sewer-rate"></div>
+    </div>
+  </section>
+
+  <section class="panel panel--mist">
+    <div class="panel__inner pair">
+      <div class="number">
+        <p class="number__kicker">Outside legal fees for the WWTP push, as of Aug 2026</p>
+        <p class="number__big number__big--half">$350,000+</p>
+        <a class="link" href="#">WWTP legal expenses</a>
+      </div>
+      <div class="number">
+        <p class="number__kicker">Interest from water and sewer funds moved to the General Fund, 2024</p>
+        <p class="number__big number__big--half">$257,947</p>
+        <a class="link" href="#">Interest earned</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--ink donate" id="donate">
+    <div class="panel__inner">
+      <h2>Every dollar goes toward electing leaders who put this community first.</h2>
+      <div class="amounts">
+        <a href="#">$10</a><a href="#">$25</a><a href="#">$50</a><a href="#">$100</a><a href="#">Other</a>
+      </div>
+      <a class="btn btn--accent" href="#">Donate</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer__grid">
+    <form class="signup" data-mock>
+      <label for="foot-email">Get updates by email</label>
+      <div class="signup__row">
+        <input id="foot-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button type="submit">Sign up</button>
+      </div>
+    </form>
+    <p><b>Founding members</b><br>Carol Nowakowski, Chair · Paul Merrill, Treasurer · Cindy Riegel · Marcia LeMire</p>
+    <p><a href="mailto:victorvalleycollective@gmail.com">VictorValleyCollective@gmail.com</a><br>
+    <a href="https://www.facebook.com/profile.php?id=61592229226685">Facebook</a> · <a href="https://www.instagram.com/vvc_83455">Instagram</a></p>
+  </div>
+  <p class="paid-for">Paid for by Victor Valley Collective. Not authorized by any candidate or candidate’s committee.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="../../data/sewer-rate.js"></script>
+<script src="../../charts/sewer-rate/chart.js"></script>
+<script src="../shared/mockup.js"></script>
+<script>
+  // Mockup only: swap the single accent color and redraw the chart.
+  (function () {
+    const accents = {
+      teal:   ["#0f766e", "#5fd3c0"],
+      forest: ["#1f6f43", "#7fd1a0"],
+      brick:  ["#b4441f", "#ff9a76"],
+      blue:   ["#2a5bd7", "#8fb0ff"],
+      black:  ["#141414", "#ffffff"],
+    };
+    const select = document.getElementById("accent");
+    select.addEventListener("change", () => {
+      const [accent, onInk] = accents[select.value];
+      const root = document.documentElement;
+      root.style.setProperty("--accent", accent);
+      root.style.setProperty("--accent-on-ink", onInk);
+      root.dataset.accent = select.value;
+      document.querySelectorAll("[data-chart='sewer-rate']").forEach((el) =>
+        window.VVC.sewerRateChart(el, window.VVC_DATA.sewerRate));
+    });
+  })();
+</script>
+</body>
+</html>

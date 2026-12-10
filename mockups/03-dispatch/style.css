@@ -1,0 +1,237 @@
+/* Direction 3: Valley Dispatch
+   A small-town broadsheet. Nameplate with "ears" for signup and donate, a lead
+   story with columns, a rail for the chart, briefs below. Dated by design. */
+
+:root {
+  --newsprint: #f5f2ea;
+  --ink: #161616;
+  --ink-soft: #4d4a44;
+  --rule: #161616;
+  --hair: #cfc9bb;
+  --spot: #1f5a8a;
+  --display: "Playfair Display", Georgia, serif;
+  --serif: "PT Serif", Georgia, serif;
+  --sans: "Libre Franklin", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e3dfd4;
+  color: var(--ink);
+  font: 17px/1.55 var(--serif);
+}
+a { color: inherit; }
+.tbc { color: var(--spot); }
+
+.paper {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 28px;
+  background: var(--newsprint);
+}
+
+/* Nameplate */
+.nameplate {
+  display: grid;
+  gap: 16px;
+  padding: 22px 0 14px;
+  border-bottom: 4px double var(--rule);
+  text-align: center;
+}
+.nameplate__kicker {
+  margin: 0;
+  font: 700 0.72rem/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.nameplate__name {
+  display: block;
+  margin: 8px 0 10px;
+  font: 900 clamp(2.2rem, 7.4vw, 4.6rem)/0.95 var(--display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.nameplate__dateline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 500 0.72rem/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ear {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  font: 0.85rem/1.4 var(--serif);
+  text-align: left;
+}
+.ear label, .ear p { display: block; margin: 0 0 8px; font-weight: 700; }
+.ear__donate {
+  display: inline-block;
+  padding: 7px 16px;
+  background: var(--spot);
+  color: #fff;
+  font: 700 0.75rem/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+/* On phones the ears move below the name, signup first. */
+.nameplate__title { order: -1; }
+@media (min-width: 900px) {
+  .nameplate { grid-template-columns: 220px 1fr 220px; align-items: center; }
+  .nameplate__title { order: 0; }
+}
+
+.signup__row { display: flex; gap: 6px; }
+@media (min-width: 900px) { .ear .signup__row { flex-direction: column; } }
+.signup input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  font: 0.9rem var(--serif);
+}
+.signup button {
+  padding: 7px 12px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 700 0.72rem var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Section bar */
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 26px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font: 700 0.78rem/1.8 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sections a { text-decoration: none; }
+
+/* Front page */
+.front { display: grid; gap: 28px; padding-top: 24px; }
+@media (min-width: 900px) {
+  .front { grid-template-columns: 1fr 340px; }
+  .rail { border-left: 1px solid var(--hair); padding-left: 24px; }
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font: 700 0.72rem/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--spot);
+}
+.lead h1 {
+  margin: 0;
+  font: 900 clamp(1.9rem, 4.6vw, 3.1rem)/1.05 var(--display);
+}
+.deck { margin: 10px 0 8px; font: italic 1.2rem/1.4 var(--serif); color: var(--ink-soft); }
+.byline { margin: 0 0 16px; font: 500 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.photo { margin: 0 0 18px; }
+.photo img { display: block; width: 100%; height: auto; filter: grayscale(0.15) contrast(1.05); }
+.photo figcaption { margin-top: 6px; font: italic 0.82rem/1.4 var(--serif); color: var(--ink-soft); }
+
+.columns p { margin: 0 0 12px; text-align: justify; hyphens: auto; }
+@media (min-width: 700px) {
+  .columns { column-count: 2; column-gap: 26px; column-rule: 1px solid var(--hair); }
+}
+.dropcap::first-letter {
+  float: left;
+  margin: 6px 8px 0 0;
+  font: 900 3.6rem/0.8 var(--display);
+}
+.pullquote {
+  break-inside: avoid;
+  margin: 8px 0 14px;
+  padding: 10px 0;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font: 700 italic 1.3rem/1.3 var(--display);
+}
+.pullquote span { display: block; margin-top: 6px; font: 500 0.75rem var(--sans); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; }
+.more { font-weight: 700; }
+
+/* Rail */
+.box { margin-bottom: 24px; padding-top: 10px; border-top: 3px solid var(--ink); }
+.box__head {
+  margin: 0 0 12px;
+  font: 800 0.85rem/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.box .vvc-chart {
+  --chart-ink: #161616;
+  --chart-muted: #4d4a44;
+  --chart-bar: #1f5a8a;
+  --chart-grid: #ddd7c9;
+  --chart-surface: #f5f2ea;
+  --chart-bar-height: 20;
+  font-family: var(--sans);
+}
+.box .vvc-chart__title { font: 700 1.05rem/1.3 var(--display); }
+.box--platform ol { margin: 0; padding-left: 22px; font-weight: 700; }
+.box--platform li { padding: 6px 0; border-bottom: 1px solid var(--hair); }
+
+/* Briefs */
+.briefs { margin-top: 12px; padding-top: 10px; border-top: 4px double var(--rule); }
+.briefs__head { margin: 4px 0 14px; font: 900 1.7rem var(--display); }
+.briefs__grid { display: grid; gap: 22px; }
+@media (min-width: 760px) {
+  .briefs__grid { grid-template-columns: repeat(3, 1fr); }
+  .briefs__grid article + article { border-left: 1px solid var(--hair); padding-left: 22px; }
+}
+.briefs h3 { margin: 0 0 6px; font: 700 1.35rem/1.2 var(--display); }
+.briefs h3 a { text-decoration: none; }
+.briefs p { margin: 0; }
+
+.feature { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.photo--wide img { aspect-ratio: 16 / 7; object-fit: cover; }
+
+/* Donate as a boxed notice */
+.classified {
+  margin: 12px auto 30px;
+  max-width: 720px;
+  padding: 22px 24px;
+  border: 3px double var(--ink);
+  text-align: center;
+}
+.classified__label { margin: 0; font: 800 0.75rem var(--sans); letter-spacing: 0.3em; text-transform: uppercase; }
+.classified h2 { margin: 8px 0 16px; font: 900 clamp(1.4rem, 3.4vw, 2rem)/1.2 var(--display); }
+.classified__btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--spot);
+  color: #fff;
+  font: 700 0.85rem var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Footer masthead */
+.masthead { padding-top: 16px; border-top: 4px double var(--rule); font-size: 0.9rem; }
+.masthead__grid { display: grid; gap: 22px; }
+@media (min-width: 760px) { .masthead__grid { grid-template-columns: 1fr 1fr 1.3fr; } }
+.masthead h2 { margin: 0 0 6px; font: 800 0.78rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.masthead p { margin: 0 0 8px; }
+.paid-for { margin-top: 18px !important; font: 0.75rem var(--sans); color: var(--ink-soft); }
