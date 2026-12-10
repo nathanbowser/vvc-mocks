@@ -34,16 +34,14 @@
     const svg = plot.append("svg").attr("role", "img").attr("aria-labelledby", `${id}-title`);
     const tip = plot.append("div").attr("class", "vvc-chart__tip").attr("aria-hidden", "true");
 
-    // Footnotes for pending rows, then sources and the verification status.
-    const pending = data.rows.filter((d) => d.status === "pending");
-    pending.forEach((d) => root.append("p").attr("class", "vvc-chart__note").text(`* ${d.note}`));
+    // Notes come from the data, word for word. The chart never computes text.
+    (data.notes || []).forEach((n) => root.append("p").attr("class", "vvc-chart__note").text(n));
     const src = root.append("p").attr("class", "vvc-chart__source");
     src.append("span").text("Sources: ");
     data.sources.forEach((s, i) => {
       if (i) src.append("span").text(" · ");
       src.append("a").attr("href", s.url).attr("target", "_blank").attr("rel", "noopener").text(s.label);
     });
-    root.append("p").attr("class", "vvc-chart__status").text(data.verification);
 
     // Table view: same numbers, for screen readers and anyone who wants them plain.
     const details = root.append("details").attr("class", "vvc-chart__table");
@@ -53,7 +51,7 @@
       .join("th").attr("scope", "col").text((d) => d);
     table.append("tbody").selectAll("tr").data(data.rows).join("tr")
       .call((tr) => tr.append("th").attr("scope", "row").text((d) => d.label))
-      .call((tr) => tr.append("td").text((d) => money(d.value) + (d.status === "pending" ? " *" : "")));
+      .call((tr) => tr.append("td").text((d) => money(d.value)));
 
     function draw() {
       const width = el.clientWidth;
@@ -87,11 +85,6 @@
 
       svg.attr("width", width).attr("height", height).attr("viewBox", `0 0 ${width} ${height}`);
 
-      const defs = svg.append("defs");
-      defs.append("pattern").attr("id", `${id}-hatch`).attr("patternUnits", "userSpaceOnUse")
-        .attr("width", 6).attr("height", 6).attr("patternTransform", "rotate(45)")
-        .append("rect").attr("width", 2).attr("height", 6).attr("fill", bar);
-
       // Recessive hairline grid with a few ticks.
       const ticks = x.ticks(width < 360 ? 2 : 4);
       const axisY = data.rows.length * rowH;
@@ -108,7 +101,7 @@
       const rows = svg.append("g").attr("class", "vvc-chart__bars").selectAll("g").data(data.rows).join("g")
         .attr("transform", (d, i) => `translate(0,${i * rowH})`)
         .attr("tabindex", 0)
-        .attr("aria-label", (d) => `${d.label}: ${money(d.value)} per month${d.status === "pending" ? ", not yet confirmed" : ""}`);
+        .attr("aria-label", (d) => `${d.label}: ${money(d.value)} per month${d.change ? `, ${d.change}` : ""}`);
 
       // Generous invisible hit target, bigger than the bar.
       rows.append("rect").attr("x", 0).attr("y", 0).attr("width", width).attr("height", labelH + barH + 8)
@@ -123,26 +116,19 @@
         .text((d) => d.label);
 
       rows.append("path")
-        .attr("class", (d) => `vvc-chart__bar vvc-chart__bar--${d.status}`)
+        .attr("class", "vvc-chart__bar")
         .attr("d", (d) => barPath(x(0), labelH, x(d.value) - x(0), barH, 4))
-        .attr("fill", (d) => (d.status === "pending" ? `url(#${id}-hatch)` : bar))
-        .attr("stroke", (d) => (d.status === "pending" ? bar : "none"))
-        .attr("stroke-width", 1.5)
-        .attr("stroke-dasharray", (d) => (d.status === "pending" ? "4 3" : null));
+        .attr("fill", bar);
 
-      // Direct value labels: only three bars, and the values are the point.
-      const first = data.rows[0].value;
+      // Direct value labels: only a few bars, and the values are the point.
       const val = rows.append("text")
         .attr("x", (d) => x(d.value) + 8)
         .attr("y", labelH + barH / 2).attr("dy", "0.35em")
         .attr("fill", ink).attr("font-size", 15).attr("font-weight", 700);
-      val.append("tspan").text((d) => money(d.value) + (d.status === "pending" ? "*" : ""));
+      val.append("tspan").text((d) => money(d.value));
+      // Change labels come from the data as written in the source, never computed.
       val.append("tspan").attr("fill", muted).attr("font-weight", 400).attr("dx", 6)
-        .text((d, i) => {
-          if (d.status === "pending") return "not confirmed";
-          if (i === 0) return "";
-          return `+${Math.round((d.value / first - 1) * 100)}%`;
-        });
+        .text((d) => d.change || "");
 
       // Hover and keyboard focus tooltip.
       function show(event, d) {
@@ -150,7 +136,7 @@
         tip.html("")
           .call((t) => t.append("strong").text(d.label))
           .call((t) => t.append("span").text(`${money(d.value)} per month`))
-          .call((t) => { if (d.note) t.append("span").attr("class", "vvc-chart__tip-note").text(d.note); });
+          .call((t) => { if (d.change) t.append("span").attr("class", "vvc-chart__tip-note").text(d.change); });
         tip.style("left", `${Math.min(x(d.value), width - 220)}px`)
           .style("top", `${i * rowH + labelH + barH + 6}px`)
           .classed("is-visible", true);
