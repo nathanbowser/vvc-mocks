@@ -1,0 +1,300 @@
+/* Round 2 · A: Our Street
+   Mockup 1's screen-print feel (offset shadows, pill buttons, wobbly line art)
+   rebuilt around VVC's logo. The logo is shown as drawn; the page takes its
+   colors from it. A second palette keeps round 1's navy and tomato to compare. */
+
+:root {
+  --paper: #f3ecd9;
+  --paper-light: #fbf7ea;
+  --paper-dark: #e7dec4;
+  --ink: #3d3447;        /* body text and rules */
+  --head: #63566f;       /* the logo's purple */
+  --line: #1c1a1f;       /* drawing lines, as in the logo */
+  --hill: #9cab3c;       /* the logo's green: fills only, too light for text */
+  --accent: #4f5a1e;     /* buttons and links */
+  --block: #8d8791;      /* the "less of this" building: color drained out */
+  --block-line: #5f5966;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Work Sans", system-ui, sans-serif;
+}
+
+[data-palette="print"] {
+  --paper: #f3ead6;
+  --paper-light: #fbf6ea;
+  --paper-dark: #e8dcc0;
+  --ink: #2f3e5c;
+  --head: #2f3e5c;
+  --line: #2f3e5c;
+  --hill: #e8dcc0;
+  --accent: #d4462a;
+  --block: #d4462a;
+  --block-line: #a8321b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* Paper grain as a plain background tile (cheap to scroll on old phones). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.28 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.wrap--narrow { max-width: 720px; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--head);
+}
+h1 { font-size: clamp(3.2rem, 13vw, 6rem); letter-spacing: 0.01em; }
+h2 { font-size: clamp(2.1rem, 7vw, 3.2rem); }
+h3 { font-size: 1.4rem; letter-spacing: 0.03em; }
+
+.label {
+  display: block;
+  margin: 0 0 8px;
+  font: 600 0.95rem/1.3 var(--display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper-light);
+  font: 700 1rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--line);
+}
+.btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--line); }
+.btn--small { padding: 9px 16px; }
+.btn--paper { background: var(--paper-light); color: var(--ink); }
+
+.link-arrow {
+  font: 700 1rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  color: var(--accent);
+}
+.link-arrow::after { content: " →"; }
+
+/* A note to the board, not part of the design. */
+.mock-note {
+  margin: 20px 0 0;
+  padding: 8px 12px;
+  border: 1.5px dashed currentColor;
+  font: 13px/1.4 system-ui, sans-serif;
+  opacity: 0.75;
+}
+
+/* Line art */
+.lineart { display: block; width: 100%; height: auto; filter: url(#wobble); }
+.ink { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.paper-fill { fill: var(--paper-light); }
+.hill { fill: var(--hill); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+circle.hill { fill: var(--hill); }
+.new { fill: var(--hill); fill-opacity: 0.55; stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; }
+.new-tag { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.block { fill: url(#hatch); stroke: var(--line); stroke-width: 2.5; }
+.block-fill { fill: var(--block); }
+.block-line { stroke: var(--block-line); stroke-width: 2; }
+.block-windows { stroke-width: 1.5; opacity: 0.5; }
+
+/* The ridge again, as the line between sections. */
+.divider { display: block; width: 100%; height: 56px; margin-bottom: -1px; }
+.divider .hill { stroke-width: 6; }
+.divider .ink { display: none; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+}
+.logo img { width: 118px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+.site-header nav a:not(.btn) {
+  font: 600 1rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+@media (min-width: 860px) { .logo img { width: 150px; } }
+
+/* Hero */
+.hero {
+  display: grid;
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 20px 32px;
+}
+.hero > * { min-width: 0; }
+.hero__sub { margin: 14px 0 24px; font-size: 1.2rem; }
+.hero__art { margin: 0; }
+.hero__art figcaption { margin-top: 4px; font-size: 0.75rem; opacity: 0.7; text-align: center; }
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1fr 1.15fr; align-items: center; padding-top: 36px; }
+}
+
+.signup label { margin-bottom: 10px; }
+.signup__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Green bands sit under a ridge divider, so the hills run into them. */
+.band { background: var(--hill); padding: 28px 0 56px; }
+.band h2, .band h3 { color: var(--line); }
+[data-palette="print"] .band h2, [data-palette="print"] .band h3 { color: var(--head); }
+
+/* More of this / less of this */
+.compare__grid { display: grid; gap: 20px; margin-top: 20px; }
+@media (min-width: 760px) { .compare__grid { grid-template-columns: 1fr 1fr; } }
+.panel {
+  margin: 0;
+  padding: 14px 14px 16px;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--line);
+}
+.panel figcaption { margin-top: 10px; line-height: 1.4; }
+.panel figcaption b {
+  display: block;
+  font: 700 1.5rem/1.1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--head);
+}
+
+/* What we're protecting */
+.love { padding: 56px 0 0; }
+.love__line {
+  max-width: 22ch;
+  margin: 0 0 32px;
+  font: 700 clamp(1.9rem, 6vw, 3rem)/1.08 var(--display);
+  text-transform: uppercase;
+  color: var(--head);
+}
+.photos { display: grid; gap: 4px; }
+.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 760px) { .photos { grid-template-columns: repeat(3, 1fr); } }
+
+/* Tipping point */
+.tipping { padding: 56px 0 64px; }
+.tipping p { margin: 16px 0 0; font-size: 1.15rem; }
+.tipping .tipping__punch { margin-bottom: 22px; font-weight: 700; }
+
+/* Slate */
+.slate__sub { margin: 6px 0 24px; font-size: 1.15rem; font-weight: 600; color: var(--line); }
+.slate__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) { .slate__grid { grid-template-columns: repeat(4, 1fr); } }
+.slate__grid li {
+  padding: 12px;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--line);
+}
+.slate__grid b { display: block; margin-top: 10px; font: 700 1.2rem/1.1 var(--display); text-transform: uppercase; }
+.slate__grid span { font-size: 0.85rem; }
+.portrait { aspect-ratio: 1; border-radius: 10px; }
+.platform {
+  padding: 18px;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.platform ol { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.platform li { place-items: start; }
+.signup--inline { max-width: 520px; margin-top: 28px; color: var(--line); }
+
+/* Three towns */
+.towns { padding: 56px 0; }
+.towns__line { max-width: 56ch; margin: 12px 0 20px; }
+.towns__grid { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 760px) { .towns__grid { grid-template-columns: repeat(3, 1fr); } }
+.towns__grid li { padding: 16px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--paper-light); }
+.towns__grid b { display: block; margin-bottom: 10px; font: 700 1.6rem/1 var(--display); text-transform: uppercase; color: var(--head); }
+.towns__grid .placeholder { min-height: 56px; }
+
+/* The record */
+.record { padding: 56px 0; border-top: 2.5px solid var(--line); }
+.record__grid { display: grid; gap: 24px; margin-top: 16px; }
+.record__grid > * { min-width: 0; }
+.record__grid p { margin: 0 0 14px; }
+@media (min-width: 860px) { .record__grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+.record__more { margin: 0; padding-left: 20px; }
+.record__more li { margin-bottom: 8px; }
+.record__more a { font-weight: 700; color: var(--accent); }
+.card {
+  padding: 20px;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-light);
+  box-shadow: 5px 5px 0 var(--line);
+}
+.card--chart .vvc-chart {
+  --chart-ink: var(--ink);
+  --chart-muted: var(--head);
+  --chart-bar: var(--accent);
+  --chart-grid: var(--paper-dark);
+  --chart-surface: var(--paper-light);
+  --chart-bar-height: 26;
+}
+.card--chart .vvc-chart__title {
+  font: 700 1.05rem/1.3 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.chart-todo { margin-top: 28px; min-height: 110px; line-height: 1.6; }
+
+/* Donate: one quiet band near the bottom. */
+.donate { padding: 44px 0; background: var(--head); color: var(--paper-light); }
+.donate h2 { max-width: 20ch; margin-bottom: 22px; color: inherit; }
+
+/* Footer. The logo only ever sits on paper, so it gets its own patch here. */
+.site-footer { padding: 36px 0 24px; background: var(--ink); color: var(--paper); }
+.footer__grid { display: grid; gap: 24px; }
+@media (min-width: 860px) { .footer__grid { grid-template-columns: auto 1fr 1fr; gap: 48px; } }
+.footer__logo img { width: 130px; padding: 8px; border-radius: 12px; background: var(--paper); }
+.site-footer p { margin: 0 0 8px; }
+.paid-for { margin-top: 24px !important; font-size: 0.78rem; opacity: 0.8; }

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Five design directions · Victor Valley Collective</title>
+<title>Design directions · Victor Valley Collective</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=IBM+Plex+Sans+Condensed:wght@700&family=Playfair+Display:wght@900&family=Archivo:wdth,wght@62..125,900&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=IBM+Plex+Sans+Condensed:wght@700&family=Playfair+Display:wght@900&family=Archivo:wdth,wght@62..125,900&family=Barlow+Condensed:wght@700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -61,6 +61,14 @@
   .s5 { background: #fffaf2; color: #1f3f30; }
   .s5 .swatch__name { font-family: "Fraunces", serif; font-weight: 700; }
 
+  .s6 { background: #f3ecd9; color: #1c1a1f; }
+  .s6 .swatch__name { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; color: #63566f; font-size: 2.3rem; }
+  .s7 { background: #2e2735; color: #fff; }
+  .s7 .swatch__name { font-family: "Fraunces", serif; font-weight: 700; }
+  /* Round 2 cards are lettered, not numbered. */
+  .r2 .body h2::before { content: none; }
+  .r2 { margin-bottom: 8px; }
+
   .body { padding: 18px 20px; }
   .body h2 { margin: 0 0 6px; font-size: 1.2rem; }
   .body h2::before { content: counter(d) ". "; color: #8a8a84; }
@@ -79,9 +87,41 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Victor Valley Collective: five design directions</h1>
-  <p class="intro">Five different ideas for what the VVC homepage could feel like. They aren’t five color options for one layout: each has its own personality, type, layout and way of showing the numbers. Open each on your phone as well as a computer, since most visitors will arrive from Facebook and Instagram.</p>
+  <h1>Victor Valley Collective: design directions</h1>
+  <p class="intro">Ideas for what the VVC homepage could feel like. Round 2 is first; the original five are below it. Open each on your phone as well as a computer, since most visitors will arrive from Facebook and Instagram.</p>
 
+  <h2 class="section">Round 2: after the board’s feedback</h2>
+  <p class="intro">You liked directions 1 and 5, asked for the logo in direction 1, and asked for emotion and values first with far fewer words. These two take that on. Both lead with the valley, show “more of this, less of this,” leave room for the slate and platform, and move the numbers lower down.</p>
+  <ol class="r2">
+    <li>
+      <a class="dir" href="06-our-street/index.html">
+        <div class="swatch s6"><span class="swatch__name">Our Street</span><span class="swatch__chips"><span style="background:#f3ecd9"></span><span style="background:#63566f"></span><span style="background:#9cab3c"></span><span style="background:#4f5a1e"></span></span></div>
+        <div class="body">
+          <h2>A. Our Street</h2>
+          <p>Direction 1 rebuilt around your logo. The logo is shown as drawn, and the page takes its purple and green from it. A hand-drawn main street under the mountains opens the page, then the same street with one oversized building hiding the view. Use the “Colors” menu at the top to compare with round 1’s navy and tomato.</p>
+          <div class="meta"><span class="fit">Squarespace: custom CSS + artwork</span><span>Needs: a line drawing and the original logo file from Emily</span></div>
+          <p class="open">Open A</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="dir" href="07-neighbor-louder/index.html">
+        <div class="swatch s7"><span class="swatch__name">Neighbor, Louder</span><span class="swatch__chips"><span style="background:#faf6ec"></span><span style="background:#63566f"></span><span style="background:#9cab3c"></span></span></div>
+        <div class="body">
+          <h2>B. Neighbor, Louder</h2>
+          <p>Direction 5 turned up. Your own photos of the valley run edge to edge with big headlines over them, in the logo’s colors. No drawings: the feeling comes from real places and, once you collect them, residents’ own words.</p>
+          <div class="meta"><span class="fit">Squarespace: built-in sections + light CSS</span><span>Needs: more photos and real resident quotes</span></div>
+          <p class="open">Open B</p>
+        </div>
+      </a>
+    </li>
+  </ol>
+  <div class="note">
+    <p><b>What’s a placeholder:</b> the headline “Keep the valley a valley,” the section titles, the drawings, the empty candidate and platform boxes, and anything in a dashed box. Those are yours to write or replace.</p>
+    <p><b>What’s real:</b> every number, the sewer and budget sentences, and the lines about the valley (“A valley at a tipping point,” “…don’t get a second chance”) are word for word from your website or press release.</p>
+  </div>
+
+  <h2 class="section">Round 1: the original five</h2>
   <div class="note">
     <p><b>Every mockup uses VVC’s real content</b>: the headline, the sewer rate story, the latest update, an email signup and a donate ask. Signup and donate buttons don’t do anything yet.</p>
     <p><b>Every number and quote comes from VVC’s website or press release.</b> They still need to be checked against city records before anything goes live. Headings and button labels are placeholders.</p>

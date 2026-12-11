@@ -13,7 +13,7 @@ Then open http://localhost:8737/mockups/. The pages need internet access for Goo
 
 ## Layout
 
-- `mockups/`: the board-facing index page and the five design directions. Each direction is one `index.html` plus one `style.css`.
+- `mockups/`: the board-facing index page, the five round 1 design directions (01 to 05) and the two round 2 directions (06, 07). Each direction is one `index.html` plus one `style.css`.
 - `mockups/shared/`: the "this is a mockup" strip, placeholder styling, and the script that draws charts and blocks signup forms.
 - `charts/sewer-rate/chart.js`: the sewer rate chart. Every mockup uses this same chart, styled through CSS custom properties (`--chart-bar`, `--chart-ink` and others).
 - `charts/lib/chart.css`: base chart styles.

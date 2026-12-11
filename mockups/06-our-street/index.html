@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="logo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Round 2 · A · Our Street · Victor Valley Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../charts/lib/chart.css">
+<link rel="stylesheet" href="../shared/mockup.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mockup-strip">
+  <span><b>Round 2 · A: Our Street</b> · Mockup, not the live site · <a href="../index.html">All directions</a></span>
+  <label class="mockup-strip__fit">Colors
+    <select id="palette">
+      <option value="logo">From the logo (purple + green)</option>
+      <option value="print">From round 1 (navy + tomato)</option>
+    </select>
+  </label>
+</div>
+
+<!-- Shared drawing parts. Placeholder art in the style of the logo; the real
+     thing would be a line drawing by the logo's artist. Nothing here depicts a
+     real building. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+  </filter>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="7" height="7" class="block-fill"/>
+    <line x1="0" y1="0" x2="0" y2="7" class="block-line"/>
+  </pattern>
+
+  <!-- The ridge: drawn once, reused in every picture and as the section divider. -->
+  <symbol id="ridge" viewBox="0 0 600 300" preserveAspectRatio="none">
+    <path class="hill" d="M0 150 L60 112 L100 128 L170 62 L200 94 L235 40 L270 100 L310 78 L380 130 L430 106 L520 140 L600 120 L600 300 L0 300 Z"/>
+    <path class="ink" d="M170 62 L178 96 M235 40 L242 80 M310 78 L316 104"/>
+  </symbol>
+
+  <!-- A small-town block: narrow two-storey fronts, a tree and a bicycle. -->
+  <symbol id="street" viewBox="0 0 600 300">
+    <g class="ink paper-fill">
+      <path d="M40 250 V190 H52 V182 H108 V190 H120 V250 Z"/>
+      <path d="M124 250 V172 H194 V250 Z"/>
+      <path d="M198 250 V184 H208 V176 H264 V184 H274 V250 Z"/>
+      <path d="M278 250 V168 H368 V250 Z"/>
+      <path d="M372 250 V186 H442 V250 Z"/>
+      <path d="M500 250 V180 H510 V172 H550 V180 H560 V250 Z"/>
+    </g>
+    <g class="ink">
+      <!-- doors, windows, awnings -->
+      <path d="M72 250 v-28 h16 v28 M54 200 h18 v14 h-18 z M88 200 h18 v14 h-18 z M46 220 h68"/>
+      <path d="M150 250 v-30 h18 v30 M134 184 h16 v18 h-16 z M168 184 h16 v18 h-16 z M124 214 h70 M124 214 l-6 10 h82 l-6 -10"/>
+      <path d="M228 250 v-28 h16 v28 M212 194 h14 v14 h-14 z M246 194 h14 v14 h-14 z"/>
+      <path d="M312 250 v-32 h22 v32 M288 180 h16 v20 h-16 z M315 180 h16 v20 h-16 z M342 180 h16 v20 h-16 z M278 212 h90"/>
+      <path d="M398 250 v-28 h16 v28 M382 198 h16 v14 h-16 z M416 198 h16 v14 h-16 z M372 218 h70 M372 218 l-6 9 h82 l-6 -9"/>
+      <path d="M522 250 v-28 h16 v28 M518 188 h24 v14 h-24 z"/>
+      <!-- tree -->
+      <path d="M471 250 v-40"/>
+      <!-- bicycle -->
+      <circle cx="455" cy="262" r="9"/><circle cx="483" cy="262" r="9"/>
+      <path d="M455 262 l10 -14 h12 l6 14 M465 248 l8 14 M462 245 h7 M477 248 l2 -5 h5"/>
+      <!-- ground -->
+      <path d="M10 250 H590 M30 274 H570"/>
+    </g>
+    <circle class="hill ink" cx="471" cy="198" r="17"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <a class="logo" href="#">
+    <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/156f3352-95c3-4e0f-beb6-863c0684a43a/vvc.logo.final.png"
+         alt="Victor Valley Collective" width="361" height="289">
+  </a>
+  <nav aria-label="Main">
+    <a href="#issues">Issues</a>
+    <a href="#slate">Our slate</a>
+    <a href="#">News</a>
+    <a class="btn btn--small" href="#donate">Donate</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__text">
+      <p class="label">Teton Valley, Idaho</p>
+      <h1>Keep the valley a&nbsp;valley.</h1>
+      <p class="hero__sub">Electing leaders who serve the community first.</p>
+      <form class="signup" data-mock>
+        <label for="hero-email" class="label">Sign up for updates on issues, actions, and elections</label>
+        <div class="signup__row">
+          <input id="hero-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn" type="submit">Count me in</button>
+        </div>
+      </form>
+    </div>
+    <figure class="hero__art">
+      <svg viewBox="0 0 600 300" class="lineart" role="img" aria-label="Line drawing of a small-town main street with mountains behind it">
+        <use href="#ridge" width="600" height="300"/>
+        <use href="#street" width="600" height="300"/>
+      </svg>
+      <figcaption>Placeholder drawing. A line drawing by the logo’s artist would go here.</figcaption>
+    </figure>
+  </section>
+
+  <svg class="divider" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" width="600" height="300"/></svg>
+
+  <section class="compare band">
+    <div class="wrap">
+      <h2>Grow like a small town.</h2>
+      <div class="compare__grid">
+        <figure class="panel">
+          <svg viewBox="0 0 600 300" class="lineart" role="img" aria-label="The same main street. One new two-storey building fills a gap between its neighbors. The mountains are in full view.">
+            <use href="#ridge" width="600" height="300"/>
+            <use href="#street" width="600" height="300"/>
+            <path class="new" d="M198 250 V184 H208 V176 H264 V184 H274 V250 Z"/>
+            <path class="new-tag" d="M236 150 v18 m-6 -7 l6 7 l6 -7"/>
+          </svg>
+          <figcaption><b>More of this</b> Infill and step-by-step growth downtown, at a scale that fits.</figcaption>
+        </figure>
+        <figure class="panel">
+          <svg viewBox="0 0 600 300" class="lineart" role="img" aria-label="The same main street. One long, tall, featureless block stands across it and hides the mountains.">
+            <use href="#ridge" width="600" height="300"/>
+            <use href="#street" width="600" height="300"/>
+            <rect class="block" x="112" y="22" width="382" height="228"/>
+            <path class="ink block-windows" d="M130 60 H476 M130 98 H476 M130 136 H476 M130 174 H476 M130 212 H476"/>
+          </svg>
+          <figcaption><b>Less of this</b> Sprawl and oversized buildings that block the views.</figcaption>
+        </figure>
+      </div>
+      <p class="mock-note">Mockup note: the drawings are generic on purpose. Neither one shows a real building.</p>
+    </div>
+  </section>
+
+  <section class="love">
+    <div class="wrap">
+      <p class="label">What we’re protecting</p>
+      <blockquote class="love__line">The rivers, farms and ranches, public lands, and migration corridors that define this valley don’t get a second chance.</blockquote>
+    </div>
+    <div class="photos">
+      <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/c0dbbdb5-b99a-4492-a1b0-5cfa538aa68d/IMG_5796.jpeg?format=750w"
+           alt="A gravel road running between green fields and aspens under big summer clouds" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/2fb1af05-f05f-4dde-869e-8aaf599159d8/IMG_5604.jpeg?format=750w"
+           alt="A person fishing from a wooden dock on a still pond under storm clouds, with mountains on the horizon" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/72e04b56-b6b9-4cd1-b7d3-64444d4d2069/IMG_5759.jpg?format=750w"
+           alt="A sidewalk along a main street storefront with a lamp post on a sunny day" loading="lazy">
+    </div>
+  </section>
+
+  <section class="tipping">
+    <div class="wrap wrap--narrow">
+      <h2>A valley at a tipping point</h2>
+      <p>Teton Valley is growing fast. The decisions being made right now will shape this place for generations.</p>
+      <p class="tipping__punch">Poor planning and unsustainable growth aren’t inevitable. They’re a choice.</p>
+      <a class="link-arrow" href="#">Understanding the growth machine</a>
+    </div>
+  </section>
+
+  <svg class="divider" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" width="600" height="300"/></svg>
+
+  <section class="slate band" id="slate">
+    <div class="wrap">
+      <p class="label">2027 elections</p>
+      <h2>Our slate</h2>
+      <p class="slate__sub">To be announced.</p>
+      <ul class="slate__grid">
+        <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
+        <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
+        <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
+        <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
+      </ul>
+      <div class="platform">
+        <h3>One platform, shared by every candidate</h3>
+        <ol>
+          <li class="placeholder">Platform point to come</li>
+          <li class="placeholder">Platform point to come</li>
+          <li class="placeholder">Platform point to come</li>
+        </ol>
+      </div>
+      <form class="signup signup--inline" data-mock>
+        <label for="slate-email" class="label">Be the first to hear</label>
+        <div class="signup__row">
+          <input id="slate-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn" type="submit">Tell me first</button>
+        </div>
+      </form>
+      <p class="mock-note">Mockup note: the number of candidates is a guess. Candidate and platform wording, and the “Paid for by” line once candidates are named, are for the treasurer to approve.</p>
+    </div>
+  </section>
+
+  <section class="towns">
+    <div class="wrap">
+      <h2>Three towns, one valley</h2>
+      <p class="towns__line">Victor, Driggs, Tetonia and Teton County must work collaboratively and plan together, not in isolation or competition.</p>
+      <ul class="towns__grid">
+        <li><b>Victor</b><span class="placeholder">What makes Victor, Victor: to come</span></li>
+        <li><b>Driggs</b><span class="placeholder">What makes Driggs, Driggs: to come</span></li>
+        <li><b>Tetonia</b><span class="placeholder">What makes Tetonia, Tetonia: to come</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="record" id="issues">
+    <div class="wrap">
+      <p class="label">The record</p>
+      <h2>We read the budget.</h2>
+      <div class="record__grid">
+        <div>
+          <p>In October 2024, the City of Victor raised monthly sewer rates from $61.04 to $98.50. After more than a year of public scrutiny, the city announced it will reduce monthly sewer fees by $35.49 per residential household (or ERU) per month.</p>
+          <ul class="record__more">
+            <li><a href="#">Over $350,000 in outside legal fees</a> for the push to get land, proper zoning, and funding for a wastewater treatment plant in Victor.</li>
+            <li><a href="#">$257,947 in interest</a> from the city’s water and wastewater funds went to the General Fund in 2024.</li>
+          </ul>
+        </div>
+        <div class="card card--chart"><div data-chart="sewer-rate"></div></div>
+      </div>
+      <div class="placeholder chart-todo">
+        Chart to come: how fast the valley is growing<br>
+        Data needed: building permits from Teton County and the cities. No numbers shown until we have them.
+      </div>
+    </div>
+  </section>
+
+  <section class="donate" id="donate">
+    <div class="wrap">
+      <h2>Every dollar goes toward electing leaders who put this community first.</h2>
+      <a class="btn btn--paper" href="#">Donate</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div class="footer__logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/156f3352-95c3-4e0f-beb6-863c0684a43a/vvc.logo.final.png"
+           alt="Victor Valley Collective" width="361" height="289" loading="lazy">
+    </div>
+    <div>
+      <p class="label">Founding members</p>
+      <p>Carol Nowakowski, Chair<br>Paul Merrill, Treasurer<br>Cindy Riegel<br>Marcia LeMire</p>
+    </div>
+    <div>
+      <p class="label">Contact</p>
+      <p><a href="mailto:victorvalleycollective@gmail.com">VictorValleyCollective@gmail.com</a></p>
+      <p><a href="https://www.facebook.com/profile.php?id=61592229226685">Facebook</a> · <a href="https://www.instagram.com/vvc_83455">Instagram</a></p>
+    </div>
+  </div>
+  <p class="paid-for wrap">Paid for by Victor Valley Collective. State of Idaho Filing Entity ID 4182. Not authorized by any candidate or candidate’s committee.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="../../data/sewer-rate.js"></script>
+<script src="../../charts/sewer-rate/chart.js"></script>
+<script src="../shared/mockup.js"></script>
+<script>
+  // Mockup only: switch between the two color routes, then redraw the chart
+  // so it picks up the new colors.
+  document.getElementById("palette").addEventListener("change", (e) => {
+    document.documentElement.dataset.palette = e.target.value;
+    document.querySelectorAll("[data-chart='sewer-rate']").forEach((el) =>
+      window.VVC.sewerRateChart(el, window.VVC_DATA.sewerRate));
+  });
+</script>
+</body>
+</html>
