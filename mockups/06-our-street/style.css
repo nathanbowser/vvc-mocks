@@ -1,6 +1,6 @@
 /* Round 2 · A: Our Street
-   Mockup 1's screen-print feel (offset shadows, pill buttons, wobbly line art)
-   rebuilt around VVC's logo. The logo is shown as drawn; the page takes its
+   Mockup 1's hand-printed feel rebuilt around VVC's logo. Only the drawings
+   look hand-made; buttons and boxes are plain so the page doesn't turn cartoonish. The logo is shown as drawn; the page takes its
    colors from it. A second palette keeps round 1's navy and tomato to compare. */
 
 :root {
@@ -70,9 +70,9 @@ h3 { font-size: 1.4rem; letter-spacing: 0.03em; }
 
 .btn {
   display: inline-block;
-  padding: 12px 22px;
-  border: 2.5px solid var(--line);
-  border-radius: 999px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 8px;
   background: var(--accent);
   color: var(--paper-light);
   font: 700 1rem/1 var(--display);
@@ -80,9 +80,8 @@ h3 { font-size: 1.4rem; letter-spacing: 0.03em; }
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--line);
 }
-.btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--line); }
+.btn:hover { filter: brightness(1.12); }
 .btn--small { padding: 9px 16px; }
 .btn--paper { background: var(--paper-light); color: var(--ink); }
 
@@ -165,9 +164,9 @@ circle.hill { fill: var(--hill); }
 .signup input {
   flex: 1 1 200px;
   min-width: 0;
-  padding: 12px 16px;
-  border: 2.5px solid var(--line);
-  border-radius: 999px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
   background: var(--paper-light);
   color: var(--ink);
   font: inherit;
@@ -184,10 +183,9 @@ circle.hill { fill: var(--hill); }
 .panel {
   margin: 0;
   padding: 14px 14px 16px;
-  border: 2.5px solid var(--line);
-  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
   background: var(--paper);
-  box-shadow: 5px 5px 0 var(--line);
 }
 .panel figcaption { margin-top: 10px; line-height: 1.4; }
 .panel figcaption b {
@@ -229,18 +227,17 @@ circle.hill { fill: var(--hill); }
 @media (min-width: 760px) { .slate__grid { grid-template-columns: repeat(4, 1fr); } }
 .slate__grid li {
   padding: 12px;
-  border: 2.5px solid var(--line);
-  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
   background: var(--paper);
-  box-shadow: 4px 4px 0 var(--line);
 }
 .slate__grid b { display: block; margin-top: 10px; font: 700 1.2rem/1.1 var(--display); text-transform: uppercase; }
 .slate__grid span { font-size: 0.85rem; }
-.portrait { aspect-ratio: 1; border-radius: 10px; }
+.portrait { aspect-ratio: 1; border-radius: 6px; }
 .platform {
   padding: 18px;
-  border: 2.5px solid var(--line);
-  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
   background: var(--paper);
 }
 .platform ol { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -252,12 +249,12 @@ circle.hill { fill: var(--hill); }
 .towns__line { max-width: 56ch; margin: 12px 0 20px; }
 .towns__grid { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 760px) { .towns__grid { grid-template-columns: repeat(3, 1fr); } }
-.towns__grid li { padding: 16px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--paper-light); }
+.towns__grid li { padding: 16px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper-light); }
 .towns__grid b { display: block; margin-bottom: 10px; font: 700 1.6rem/1 var(--display); text-transform: uppercase; color: var(--head); }
 .towns__grid .placeholder { min-height: 56px; }
 
 /* The record */
-.record { padding: 56px 0; border-top: 2.5px solid var(--line); }
+.record { padding: 56px 0; border-top: 1.5px solid var(--line); }
 .record__grid { display: grid; gap: 24px; margin-top: 16px; }
 .record__grid > * { min-width: 0; }
 .record__grid p { margin: 0 0 14px; }
@@ -267,10 +264,9 @@ circle.hill { fill: var(--hill); }
 .record__more a { font-weight: 700; color: var(--accent); }
 .card {
   padding: 20px;
-  border: 2.5px solid var(--line);
-  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
   background: var(--paper-light);
-  box-shadow: 5px 5px 0 var(--line);
 }
 .card--chart .vvc-chart {
   --chart-ink: var(--ink);
