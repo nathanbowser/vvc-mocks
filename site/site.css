@@ -184,18 +184,66 @@ footer .fe-block-331e5f7fffdf16395929 * { white-space: nowrap !important; }
 #collection-6ad8d0cd20e13c3dbcf52943 .fe-block-b99e9da69f71cd7a6a0d, #collection-6ad8efd8178b1370283267e0 .fe-block-493eb8d4b059c87382e4 { display: none !important; }
 #collection-6ad8d0cd20e13c3dbcf52943 main .fluid-engine, #collection-6ad8efd8178b1370283267e0 main .fluid-engine { display: block !important; box-sizing: border-box; max-width: 46rem; margin: 0 auto; padding: 0 23px; }
 #collection-6ad8d0cd20e13c3dbcf52943 main .fe-block, #collection-6ad8efd8178b1370283267e0 main .fe-block { margin-bottom: 24px; }
-/* Donate on phones: heading readable, form right after the intro and full width. */
-@media (max-width: 767px) {
-  #collection-6a4d90de22c1d77b1ee9cff6 main .fluid-engine { display: flex !important; flex-direction: column; gap: 24px; padding: 0 23px; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main .fe-block { order: 4; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-f5a1da81"] { order: 5; aspect-ratio: 5 / 2; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] { order: 1; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1, #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1 * { color: #2e2735 !important; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-67e43e04"] { order: 2; }
-  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-20770711"] { order: 3; }
-}
 /* Home hero h1 on phones: same size as the line below it. */
 @media (max-width: 767px) { section[data-section-id="6a4436fe68e8482db83ec28e"] h1 { font-size: 2.215rem; } }
 /* Footer legal links: sentence case like the other footer links. */
 footer a[href="/privacy"], footer a[href="/terms"] { display: inline-block; text-transform: lowercase; }
 footer a[href="/privacy"]::first-letter, footer a[href="/terms"]::first-letter { text-transform: uppercase; }
+
+/* ---- Second design review ---- */
+/* Wide figures: the rail does not follow the reader past them, and on phones they scroll sideways at a readable size. */
+@media (min-width: 1080px) { .vvc-article:has(.vvc-figwide) .vvc-rail { position: static; } }
+@media (max-width: 767px) { .vvc-figwide .vvc-fig { overflow-x: auto; } .vvc-figwide .vvc-fig img { width: 640px; max-width: none; } }
+
+/* Sections holding a single block take their height from the content. */
+main .fluid-engine:has(> .fe-block:only-child) { grid-template-rows: none !important; grid-auto-rows: auto !important; row-gap: 0 !important; }
+section[data-section-id="6a42b9aea3ea8d3fa5ae9650"] .content-wrapper, section[data-section-id$="4c53"] .content-wrapper { padding-top: 72px !important; padding-bottom: 72px !important; }
+section[data-section-id$="18a3"] .content-wrapper { padding-bottom: 72px !important; }
+
+/* Home hero from 768px: headline and buttons centred as one group. */
+@media (min-width: 768px) {
+  section[data-section-id="6a4436fe68e8482db83ec28e"] .fluid-engine { display: flex !important; flex-wrap: wrap; justify-content: center; align-content: center; gap: 40px 24px; min-height: 420px; }
+  section[data-section-id="6a4436fe68e8482db83ec28e"] .fe-block { width: 100%; }
+  section[data-section-id="6a4436fe68e8482db83ec28e"] .fe-block:has(.sqs-block-button) { width: 300px; height: 64px; }
+}
+
+/* One button style: 16px bold Nunito Sans. */
+.header-actions .btn { font-family: "Nunito Sans", sans-serif !important; font-weight: 700 !important; }
+.vvc-btn { padding: 22px 32px; font-size: 16px; line-height: 1.25; }
+.vvc-article .vvc-act a { font-size: 16px; font-weight: 700; }
+
+/* Email signup: field and button the same height; full width on phones. */
+.sqs-block-newsletter .newsletter-form-field-element { box-sizing: border-box; height: 64px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 16px !important; }
+.sqs-block-newsletter .newsletter-form-button { box-sizing: border-box; height: 64px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+@media (max-width: 767px) { .sqs-block-newsletter .newsletter-form-fields-wrapper, .sqs-block-newsletter .newsletter-form-field-wrapper, .sqs-block-newsletter .newsletter-form-button-wrapper, .sqs-block-newsletter .newsletter-form-field-element, .sqs-block-newsletter .newsletter-form-button { display: block !important; box-sizing: border-box; width: 100% !important; max-width: none !important; } }
+
+/* Footer: same left and right edge as the page content; room above the heading on phones. */
+@media (min-width: 768px) {
+  footer .fe-block-a4fa83d3092f4b8fe173 { grid-column-start: 3 !important; grid-column-end: 9 !important; }
+  footer .fe-block-a5d16fee126e2d12a891 { grid-column-start: 3 !important; grid-column-end: 7 !important; }
+  footer .fluid-engine > .fe-block:nth-child(4) { grid-column-start: 7 !important; grid-column-end: 12 !important; }
+  footer .fe-block-a099e6df894fcaac903a { grid-column-start: 21 !important; grid-column-end: 25 !important; }
+}
+@media (max-width: 767px) { footer .fe-block-a5d16fee126e2d12a891 { margin-bottom: 4px; } footer .content-wrapper { padding-top: 48px !important; padding-bottom: 32px !important; } }
+
+/* Donate: one flat card for the form, big tap targets, and from 900px the form sits beside the intro. */
+#collection-6a4d90de22c1d77b1ee9cff6 .donation-form { background: #fff !important; border: 1px solid #d9d2c2 !important; border-radius: 10px !important; padding: 32px !important; }
+#collection-6a4d90de22c1d77b1ee9cff6 .donation-form .option label { min-height: 44px; align-items: center; padding-right: 16px; }
+#collection-6a4d90de22c1d77b1ee9cff6 .donation-form label, #collection-6a4d90de22c1d77b1ee9cff6 .donation-form label * { font-size: 1rem !important; letter-spacing: 0 !important; text-transform: none !important; }
+#collection-6a4d90de22c1d77b1ee9cff6 main .fluid-engine { display: flex !important; flex-direction: column; gap: 24px; padding: 0 23px; }
+#collection-6a4d90de22c1d77b1ee9cff6 main .fe-block { order: 4; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-f5a1da81"] { order: 5; aspect-ratio: 5 / 2; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] { order: 1; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1, #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1 * { color: #2e2735 !important; text-align: left !important; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-67e43e04"] { order: 2; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-67e43e04"] * { text-align: left !important; }
+#collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-20770711"] { order: 3; }
+#collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .content-wrapper { padding-bottom: 56px !important; }
+@media (min-width: 900px) {
+  #collection-6a4d90de22c1d77b1ee9cff6 main .region { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 64px; align-items: start; box-sizing: border-box; max-width: 72rem; margin: 0 auto; padding: 0 23px 72px; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main .fluid-engine { padding: 0; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child { padding-top: 126px; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:first-child .fluid-engine { padding-top: 32px; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main .page-section .content-wrapper { padding-left: 0 !important; padding-right: 0 !important; }
+}
+#collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h1, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h2, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h3, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h4 { font-size: 1.15rem !important; }
