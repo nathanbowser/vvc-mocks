@@ -20,40 +20,58 @@
 </div>
 
 <header class="site-header">
-  <a class="logo" href="#">
-    <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/156f3352-95c3-4e0f-beb6-863c0684a43a/vvc.logo.final.png"
-         alt="Victor Valley Collective" width="361" height="289">
-  </a>
-  <nav aria-label="Main">
-    <a href="#issues">Issues</a>
-    <a href="#slate">Our slate</a>
-    <a href="#">News</a>
-    <a class="btn btn--small" href="#donate">Donate</a>
-  </nav>
+  <div class="site-header__inner">
+    <a class="logo" href="#">
+      <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/156f3352-95c3-4e0f-beb6-863c0684a43a/vvc.logo.final.png"
+           alt="Victor Valley Collective" width="361" height="289">
+    </a>
+    <nav aria-label="Main">
+      <!-- The text links hide on phones, where Squarespace shows its own menu button. They repeat in the footer.
+           One button only: that is what the Squarespace header gives us. -->
+      <a class="nav__link" href="#issues">Issues</a>
+      <a class="nav__link" href="#slate">Our slate</a>
+      <a class="nav__link" href="#">News</a>
+      <a class="btn" href="#donate">Donate</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <!-- The valley itself is the hero: a real VVC photo, edge to edge. -->
+  <!-- 1. Opening photo with both asks on it. On the live site the Donate button goes straight
+       to the Donate page (one tap); Sign up scrolls to the form just below. -->
   <section class="hero">
     <img class="hero__photo"
          src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/c0dbbdb5-b99a-4492-a1b0-5cfa538aa68d/IMG_5796.jpeg?format=1500w"
          alt="A gravel road running between green fields and aspens under big summer clouds">
     <div class="hero__text">
-      <h1>Keep the valley a&nbsp;valley.</h1>
+      <span class="tag">Placeholder headline</span>
+      <h1>Keep Teton Valley small.</h1>
       <p>Electing leaders who serve the community first.</p>
+      <div class="hero__asks">
+        <a class="btn btn--donate" href="#">Donate</a>
+        <a class="btn btn--outline" href="#signup">Sign up</a>
+      </div>
     </div>
   </section>
 
-  <section class="signup-band">
+  <!-- 2. Email signup: one field, one button. -->
+  <section class="signup-band" id="signup">
     <form class="signup wrap" data-mock>
-      <label for="hero-email">Sign up for updates on issues, actions, and elections</label>
-      <div class="signup__row">
-        <input id="hero-email" type="email" placeholder="you@email.com" autocomplete="email" required>
-        <button class="btn" type="submit">Count me in</button>
+      <div>
+        <h2>Get updates</h2>
+        <p>Sign up for updates on issues, actions, and elections.</p>
+      </div>
+      <div>
+        <label for="hero-email">Email address</label>
+        <div class="signup__row">
+          <input id="hero-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn" type="submit">Sign up</button>
+        </div>
       </div>
     </form>
   </section>
 
+  <!-- 3. Why: few words, values first. -->
   <section class="tipping wrap wrap--narrow">
     <p class="eyebrow">A valley at a tipping point</p>
     <p class="tipping__lead">Teton Valley is growing fast. The decisions being made right now will shape this place for generations.</p>
@@ -67,57 +85,108 @@
     <blockquote>The rivers, farms and ranches, public lands, and migration corridors that define this valley don’t get a second chance.</blockquote>
   </section>
 
+  <!-- 4. Donate: its own section, straight after the emotional case. Wording is the treasurer's to approve. -->
+  <section class="donate" id="donate">
+    <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/7bfcbfd0-ea89-4bdc-b5ea-29b0d0144f15/IMG_5822.jpg?format=1500w"
+         alt="A crowd lines the street for a summer parade at the SH-31 and Center Street intersection" loading="lazy">
+    <div class="donate__text">
+      <p class="eyebrow">Donate</p>
+      <h2>Every dollar goes toward electing leaders who put this community first.</h2>
+      <a class="btn btn--big" href="#">Donate</a>
+      <p class="legal">Contributions to Victor Valley Collective are not tax deductible as charitable contributions for federal income tax purposes.</p>
+      <p class="legal">Paid for by Victor Valley Collective. State of Idaho Filing Entity ID 4182. Not authorized by any candidate or candidate’s committee.</p>
+    </div>
+  </section>
+
+<!-- Growth that fits: the same street drawn twice. Generic on purpose: neither
+       picture shows a real building. Shapes are defined once in the hidden svg below. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd9e6"/><stop offset="1" stop-color="#f6efdc"/>
+    </linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#9a949e"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6b6572" stroke-width="2"/>
+    </pattern>
+
+    <!-- Sky, the high peaks with snow, and the green foothills. -->
+    <symbol id="valley" viewBox="0 0 600 300">
+      <rect width="600" height="300" fill="url(#sky)"/>
+      <circle cx="505" cy="62" r="20" fill="#f3d98b"/>
+      <path class="ink cloud" d="M60 58 q12 -18 30 -8 q16 -14 30 2 q18 -2 14 14 H56 q-10 -6 4 -8 Z M360 40 q10 -14 24 -6 q14 -10 24 4 q14 0 10 12 H358 q-8 -6 2 -10 Z"/>
+      <path class="ink peaks" d="M0 172 L46 138 L84 150 L136 96 L162 120 L198 62 L220 94 L250 28 L276 88 L302 72 L334 112 L382 92 L424 128 L472 106 L532 138 L600 116 V260 H0 Z"/>
+      <path class="snow" d="M250 28 L238 58 L248 52 L254 62 L262 54 Z M198 62 L189 82 L198 78 L206 84 L208 76 Z M136 96 L128 112 L137 108 L145 112 Z M302 72 L295 88 L303 85 L310 90 Z"/>
+      <path class="ink hills" d="M0 204 Q70 166 150 190 T320 184 T470 172 T600 188 V260 H0 Z"/>
+      <!-- pines on the foothills -->
+      <path class="ink pine" d="M26 214 l8 -22 l8 22 Z M576 206 l8 -22 l8 22 Z M452 196 l7 -18 l7 18 Z"/>
+    </symbol>
+
+    <!-- A small-town block: narrow two-storey fronts, awnings, a lamp, a tree and a bicycle. -->
+    <symbol id="street" viewBox="0 0 600 300">
+      <rect x="0" y="250" width="600" height="50" fill="#e4dcc6"/>
+      <g class="ink front">
+        <path d="M40 250 V190 H52 V182 H108 V190 H120 V250 Z"/>
+        <path d="M124 250 V172 H194 V250 Z"/>
+        <path d="M198 250 V184 H208 V176 H264 V184 H274 V250 Z"/>
+        <path d="M278 250 V168 H368 V250 Z"/>
+        <path d="M372 250 V186 H442 V250 Z"/>
+        <path d="M500 250 V180 H510 V172 H550 V180 H560 V250 Z"/>
+      </g>
+      <path class="ink awning" d="M124 214 l-6 10 h82 l-6 -10 Z M372 218 l-6 9 h82 l-6 -9 Z"/>
+      <g class="ink">
+        <path d="M72 250 v-28 h16 v28 M54 200 h18 v14 h-18 z M88 200 h18 v14 h-18 z M46 220 h68"/>
+        <path d="M150 250 v-24 h18 v24 M134 184 h16 v18 h-16 z M168 184 h16 v18 h-16 z"/>
+        <path d="M228 250 v-28 h16 v28 M212 194 h14 v14 h-14 z M246 194 h14 v14 h-14 z"/>
+        <path d="M312 250 v-32 h22 v32 M288 180 h16 v20 h-16 z M315 180 h16 v20 h-16 z M342 180 h16 v20 h-16 z M278 212 h90"/>
+        <path d="M398 250 v-22 h16 v22 M382 198 h16 v14 h-16 z M416 198 h16 v14 h-16 z"/>
+        <path d="M522 250 v-28 h16 v28 M518 188 h24 v14 h-24 z"/>
+        <!-- lamp post -->
+        <path d="M22 250 v-52 M16 198 h12 l-2 -10 h-8 Z"/>
+        <!-- tree trunk -->
+        <path d="M471 250 v-40"/>
+        <!-- bicycle -->
+        <circle cx="455" cy="264" r="9"/><circle cx="483" cy="264" r="9"/>
+        <path d="M455 264 l10 -14 h12 l6 14 M465 250 l8 14 M462 247 h7 M477 250 l2 -5 h5"/>
+        <!-- kerb and road -->
+        <path d="M0 250 H600 M30 282 h60 M150 282 h60 M270 282 h60 M390 282 h60 M510 282 h60"/>
+      </g>
+      <circle class="ink leaf" cx="471" cy="198" r="18"/>
+    </symbol>
+  </svg>
+
   <section class="compare wrap">
     <h2>Growth that fits</h2>
     <div class="compare__grid">
       <figure>
-        <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/72e04b56-b6b9-4cd1-b7d3-64444d4d2069/IMG_5759.jpg?format=750w"
-             alt="A sidewalk along a main street storefront with a lamp post on a sunny day" loading="lazy">
+        <svg viewBox="0 0 600 300" class="lineart" role="img" aria-label="Drawing of a small-town main street under snowy peaks. One new two-storey building, shaded green, fills a gap between its neighbors. The mountains are in full view.">
+          <use href="#valley" width="600" height="300"/>
+          <use href="#street" width="600" height="300"/>
+          <path class="new" d="M198 250 V184 H208 V176 H264 V184 H274 V250 Z"/>
+          <path class="ink" d="M228 250 v-28 h16 v28 M212 194 h14 v14 h-14 z M246 194 h14 v14 h-14 z"/>
+        </svg>
         <figcaption><b>More of this</b> Infill and step-by-step growth downtown, at a scale that fits.</figcaption>
       </figure>
       <figure>
-        <div class="placeholder compare__todo">Drawing to come: a generic oversized building hiding the mountains. Not a photo of a real one.</div>
+        <svg viewBox="0 0 600 300" class="lineart" role="img" aria-label="The same main street. One long, tall, grey block stands across it and hides the mountains.">
+          <use href="#valley" width="600" height="300"/>
+          <use href="#street" width="600" height="300"/>
+          <rect class="block" x="112" y="26" width="384" height="224"/>
+          <path class="ink block-windows" d="M130 62 H478 M130 100 H478 M130 138 H478 M130 176 H478 M130 214 H478"/>
+        </svg>
         <figcaption><b>Less of this</b> Sprawl and oversized buildings that block the views.</figcaption>
       </figure>
     </div>
+    <p class="mock-note">Mockup note: the drawings are generic on purpose. Neither one shows a real building. A drawing by the logo’s artist could replace them.</p>
   </section>
 
-  <section class="voices">
-    <div class="wrap">
-      <h2>What neighbors are saying</h2>
-      <div class="voices__grid">
-        <div class="placeholder">Resident quote to come.<br>Real words, real name, with permission.</div>
-        <div class="placeholder">Resident quote to come.<br>Real words, real name, with permission.</div>
-        <div class="placeholder">Resident quote to come.<br>Real words, real name, with permission.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slate wrap" id="slate">
-    <p class="eyebrow">2027 elections</p>
-    <h2>Our slate</h2>
-    <p class="slate__sub">To be announced.</p>
-    <ul class="slate__grid">
-      <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
-      <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
-      <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
-      <li><div class="portrait placeholder">Photo</div><b>Candidate name</b><span>Office · Town</span></li>
-    </ul>
-    <div class="platform">
-      <h3>One platform, shared by every candidate</h3>
-      <ol>
-        <li class="placeholder">Platform point to come</li>
-        <li class="placeholder">Platform point to come</li>
-        <li class="placeholder">Platform point to come</li>
-      </ol>
-    </div>
-    <p class="mock-note">Mockup note: the number of candidates is a guess. Candidate and platform wording, and the “Paid for by” line once candidates are named, are for the treasurer to approve.</p>
-  </section>
-
+  <!-- 5. Numbers as backup: the Did You Know findings and the sewer rate chart. -->
   <section class="record" id="issues">
     <div class="wrap record__grid">
       <div>
-        <p class="eyebrow">The record</p>
+        <p class="eyebrow">Did you know?</p>
         <h2>We read the budget.</h2>
         <p>In October 2024, the City of Victor raised monthly sewer rates from $61.04 to $98.50. After more than a year of public scrutiny, the city announced it will reduce monthly sewer fees by $35.49 per residential household (or ERU) per month.</p>
         <ul>
@@ -129,12 +198,34 @@
     </div>
   </section>
 
-  <section class="donate" id="donate">
-    <img src="https://images.squarespace-cdn.com/content/v1/6a42ac13a48c4d6377f13669/7bfcbfd0-ea89-4bdc-b5ea-29b0d0144f15/IMG_5822.jpg?format=1500w"
-         alt="A crowd lines the street for a summer parade at the SH-31 and Center Street intersection" loading="lazy">
-    <div class="donate__text">
+  <section class="voices">
+    <div class="wrap">
+      <h2>What neighbors are saying</h2>
+      <div class="voices__grid">
+        <div class="placeholder">Resident quotes to come.<br>Real words, real names, with permission.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Slate: one short band for now. The dashed box is where the candidate
+       grid and the shared platform go once they are announced. -->
+  <section class="slate wrap" id="slate">
+    <p class="eyebrow">2027 elections</p>
+    <h2>Our slate</h2>
+    <p class="slate__sub">To be announced.</p>
+    <div class="placeholder slate__todo">Candidate photos, names, offices, and one shared platform go here once announced.</div>
+    <a class="link" href="#signup">Get updates by email</a>
+    <p class="mock-note">Mockup note: candidate and platform wording, and the “Paid for by” line once candidates are named, are for the treasurer to approve.</p>
+  </section>
+
+  <!-- 7. The page ends on the first priority. The "Paid for by" line is in the footer directly below. -->
+  <section class="closing">
+    <div class="wrap closing__inner">
       <h2>Every dollar goes toward electing leaders who put this community first.</h2>
-      <a class="btn" href="#">Donate</a>
+      <div>
+        <a class="btn btn--big btn--donate" href="#">Donate</a>
+        <p class="legal">Contributions to Victor Valley Collective are not tax deductible as charitable contributions for federal income tax purposes.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -150,8 +241,12 @@
       <p><a href="mailto:victorvalleycollective@gmail.com">VictorValleyCollective@gmail.com</a></p>
       <p><a href="https://www.facebook.com/profile.php?id=61592229226685">Facebook</a> · <a href="https://www.instagram.com/vvc_83455">Instagram</a></p>
     </div>
+    <div>
+      <p class="eyebrow">Site</p>
+      <p><a href="#issues">Issues</a> · <a href="#slate">Our slate</a> · <a href="#">News</a><br><a href="#signup">Sign up</a> · <a href="#donate">Donate</a></p>
+    </div>
   </div>
-  <p class="paid-for wrap">Paid for by Victor Valley Collective. State of Idaho Filing Entity ID 4182. Not authorized by any candidate or candidate’s committee.</p>
+  <div class="wrap"><p class="paid-for">Paid for by Victor Valley Collective. State of Idaho Filing Entity ID 4182. Not authorized by any candidate or candidate’s committee.</p></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
