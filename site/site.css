@@ -1,0 +1,201 @@
+/* Victor Valley Collective: shared site CSS.
+   This file is the source of truth. Paste the whole file into
+   Squarespace > Website > Custom CSS. Never edit it there.
+   Colours and fonts live in Squarespace Site Styles, not here. */
+
+/* Growth that fits: two line drawings side by side. Markup: blocks/growth-that-fits.html
+   The shape classes have no parent selector on purpose: shapes reused through <use> only match plain class selectors. */
+.vvc-compare { display: grid; gap: 24px; }
+@media (min-width: 760px) { .vvc-compare { grid-template-columns: 1fr 1fr; } }
+.vvc-compare figure { margin: 0; }
+.vvc-compare figcaption { margin-top: 10px; }
+.vvc-compare figcaption b { display: block; font-size: 1.4rem; line-height: 1.2; color: #63566f; }
+.vvc-lineart { display: block; width: 100%; height: auto; border-radius: 10px; filter: url(#vvc-wobble); }
+.vvc-ink { fill: none; stroke: #1c1a1f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.vvc-cloud { fill: #fff; stroke-width: 2; }
+.vvc-peaks { fill: #a79db3; }
+.vvc-snow { fill: #fff; }
+.vvc-hills, .vvc-leaf { fill: #9cab3c; }
+.vvc-pine { fill: #6f7d2a; stroke-width: 2; }
+.vvc-front { fill: #fffdf6; }
+.vvc-awning { fill: #63566f; }
+.vvc-new { fill: #9cab3c; stroke: #4f5a1e; stroke-width: 5; stroke-linejoin: round; }
+.vvc-block { fill: url(#vvc-hatch); stroke: #1c1a1f; stroke-width: 2.5; }
+.vvc-block-windows { stroke: #6b6572; }
+
+/* Code blocks land in a narrow box in Squarespace's grid. Any Code block whose markup
+   contains .vvc-wide (or the drawings), and any Newsletter block, spans the content
+   width instead: the whole row on phones, and the same left and right edge as the
+   older sections on wider screens.
+   No slash shorthand: Squarespace runs this file through LESS, which would divide. */
+.fe-block:has(.vvc-wide), .fe-block:has(.vvc-compare), .fe-block:has(.sqs-block-newsletter) { grid-column-start: 2 !important; grid-column-end: -2 !important; }
+@media (min-width: 768px) { .fe-block:has(.vvc-wide), .fe-block:has(.vvc-compare), .fe-block:has(.sqs-block-newsletter) { grid-column-start: 3 !important; grid-column-end: -3 !important; } }
+
+/* Sewer win: the rate before and after, then the cut. Markup: blocks/sewer-win.html
+   Bar widths are the two rates to scale from zero: 61.04 of 98.50 is 61.97%. */
+.vvc-win { display: grid; gap: 28px; color: #2e2735; }
+@media (min-width: 760px) { .vvc-win { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; } }
+.vvc-win p, .vvc-win h2, .vvc-win figure { margin: 0; }
+.vvc-win a { color: #2e2735; text-decoration: underline; text-underline-offset: 3px; }
+.vvc-win h2 { margin-bottom: 16px; }
+.vvc-win h2 + p { margin-bottom: 20px; font-size: 1.15rem; line-height: 1.5; }
+.vvc-win h2 ~ p a { font-weight: 700; }
+.vvc-eyebrow { margin-bottom: 10px !important; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #63566f; }
+
+/* The chart: a label line, then a bar with the rate written inside it. */
+.vvc-bars { padding: 24px; background: #fff; border: 1px solid #dfe7a0; border-radius: 10px 10px 0 0; }
+.vvc-bars figcaption { margin-bottom: 4px; font-weight: 700; color: #63566f; }
+.vvc-bars p { margin-top: 16px; font-size: 0.95rem; line-height: 1.3; }
+.vvc-bars b { display: flex; justify-content: space-between; align-items: baseline; box-sizing: border-box; margin-top: 6px; padding: 12px 16px; border-radius: 4px; background: #2e2735; color: #fff; font-size: 1.6rem; line-height: 1.2; }
+.vvc-bars .vvc-was { width: 61.97%; background: #63566f; }
+.vvc-bars i { font-size: 1rem; font-style: normal; }
+
+/* The cut: the figure, then the press release in its own words. */
+.vvc-cut { display: grid; gap: 6px; padding: 20px 24px; background: #dfe7a0; border-top: 4px solid #9cab3c; border-radius: 0 0 10px 10px; line-height: 1.45; }
+.vvc-cut b { white-space: nowrap; font-size: 2.2rem; line-height: 1.1; color: #4f5a1e; }
+@media (min-width: 760px) { .vvc-cut { grid-template-columns: auto 1fr; gap: 24px; align-items: center; } }
+.vvc-src { margin-top: 12px !important; font-size: 0.85rem; }
+
+/* Slate: a short centred band until candidates are named. Markup: blocks/slate.html */
+.vvc-slate { padding: 40px 0; text-align: center; color: #2e2735; }
+.vvc-slate h2 { margin: 0 0 8px; }
+.vvc-slate p { margin: 0 0 16px; }
+.vvc-slate a { color: #2e2735; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Email signup (Squarespace Newsletter block): keep the form narrow and centred, with
+   room above and below. Applies on every page. */
+.sqs-block-newsletter .sqs-block-content { max-width: 560px; margin: 0 auto; padding: 48px 0; }
+
+/* Card grid (Our Mission): a heading and intro, then cream cards that each hold their own
+   text, so text and box cannot drift apart. One column on phones, two, then three.
+   Meant for a dark section; reusable on any page with .vvc-cards. */
+.vvc-mission { padding: 24px 0; }
+.vvc-mission > h2 { margin: 0 0 12px; color: #faf6ec; }
+.vvc-mission > p { margin: 0 0 28px; color: #faf6ec; }
+.vvc-cards { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .vvc-cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .vvc-cards { grid-template-columns: 1fr 1fr 1fr; } }
+.vvc-cards li { padding: 24px; background: #faf6ec; border-radius: 10px; color: #2e2735; }
+.vvc-cards h3 { margin: 0 0 8px; font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #2e2735; }
+.vvc-cards p { margin: 0; font-size: 1rem; line-height: 1.5; }
+
+/* Long-form text section: eyebrow, heading, then paragraphs left-aligned at a readable
+   width. Optional pieces: .vvc-callout (highlighted definition), .vvc-list (bold bullet
+   list), .vvc-btn (a link styled as the dark button). Reusable on any page. */
+.vvc-prose { padding: 24px 0; color: #2e2735; }
+.vvc-prose > p, .vvc-prose > ul { max-width: 46rem; }
+.vvc-prose h2 { margin: 0 0 20px; }
+.vvc-prose p { margin: 0 0 18px; }
+.vvc-callout { padding: 20px 24px; background: #dfe7a0; border-left: 4px solid #9cab3c; font-size: 1.15rem; font-style: italic; }
+.vvc-list { margin: 0 0 24px; padding-left: 1.2em; font-weight: 700; }
+.vvc-list li { margin-bottom: 10px; }
+.vvc-btn { display: inline-block; margin-top: 8px; padding: 16px 32px; background: #2e2735; color: #faf6ec !important; font-weight: 700; text-decoration: none; }
+
+/* More .vvc-prose pieces, used on the inner pages: plain lists, figures (one, or a
+   two-column .vvc-figs grid) and .vvc-links (a list of links, each with an optional
+   small source label in a span). */
+.vvc-prose > ul:not(.vvc-links) { margin: 0 0 24px; padding-left: 1.2em; }
+.vvc-prose li { margin-bottom: 10px; }
+.vvc-prose a { color: #2e2735; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.vvc-fig { margin: 28px 0 0; max-width: 46rem; }
+.vvc-fig img { display: block; width: 100%; height: auto; border: 1px solid #d9d2c2; border-radius: 6px; background: #fff; }
+.vvc-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: #63566f; }
+.vvc-prose a.vvc-btn { text-decoration: none; }
+
+/* Article template for inner pages (issues, news, resources). Markup: blocks/page-*.html
+   Phones and tablets: one centred 42rem column; the rail drops below the text.
+   From 1080px: the 42rem text column plus an 18rem rail, centred together as a pair,
+   so nothing hugs the left edge. Figures too big for the column go in .vvc-figwide,
+   which spans both columns. No slash shorthand and no arithmetic: LESS would evaluate it. */
+.vvc-article { display: grid; grid-template-areas: "head" "body" "wide" "rail"; row-gap: 40px; max-width: 42rem; margin: 0 auto; padding: 16px 0 24px; color: #2e2735; }
+@media (min-width: 1080px) { .vvc-article { max-width: 64rem; grid-template-columns: minmax(0, 42rem) 18rem; grid-template-areas: "head rail" "body rail" "wide wide"; column-gap: 4rem; } }
+.vvc-head { grid-area: head; }
+.vvc-body { grid-area: body; }
+.vvc-figwide { grid-area: wide; display: grid; gap: 40px; }
+.vvc-rail { grid-area: rail; align-self: start; display: grid; gap: 24px; }
+@media (min-width: 1080px) { .vvc-rail { position: sticky; top: 168px; } }
+
+/* Page head: small label, title, then the lead in the lime callout. */
+.vvc-head > * { margin-top: 0; }
+.vvc-head > :last-child { margin-bottom: 0 !important; }
+.vvc-head h1 { margin: 0 0 24px; font-size: 2.25rem; line-height: 1.1; letter-spacing: 0; text-transform: none; color: #2e2735; }
+@media (min-width: 768px) { .vvc-head h1 { font-size: 3rem; } }
+.vvc-article .vvc-callout { box-sizing: border-box; margin: 0; padding: 20px 24px; font-size: 1.2rem; font-style: normal; line-height: 1.5; }
+
+/* Running text and figures. */
+.vvc-body > p, .vvc-body > ul { margin: 0 0 1.1em; line-height: 1.6; }
+.vvc-body > ul { padding-left: 1.2em; }
+.vvc-body li { margin-bottom: 10px; }
+.vvc-body > :last-child { margin-bottom: 0; }
+.vvc-article a { color: #2e2735; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.vvc-article a:hover { color: #4f5a1e; }
+.vvc-article a:focus-visible { outline: 2px solid #4f5a1e; outline-offset: 2px; }
+.vvc-article .vvc-fig { margin: 32px 0; max-width: none; }
+.vvc-article .vvc-fig img { width: auto; max-width: 100%; }
+.vvc-figwide .vvc-fig { margin: 0; }
+
+/* Rail: key figures (white card), other issues, donate and sign up (dark card). */
+.vvc-rail h2 { margin: 0 0 12px; font-family: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #63566f; }
+.vvc-facts { padding: 24px; background: #fff; border: 1px solid #d9d2c2; border-radius: 10px; }
+.vvc-facts dl { margin: 0; }
+.vvc-facts dt { font-family: Fraunces, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.15; color: #4f5a1e; }
+.vvc-facts dd { margin: 4px 0 18px; font-size: 0.95rem; line-height: 1.4; }
+.vvc-facts dd:last-child { margin-bottom: 0; }
+.vvc-article .vvc-more ul { margin: 0; padding: 0; list-style: none; }
+.vvc-more li { margin: 0 0 10px; }
+.vvc-act { display: grid; gap: 12px; padding: 24px; background: #2e2735; border-radius: 10px; }
+.vvc-article .vvc-act a { display: block; padding: 14px 20px; border: 1px solid #faf6ec; color: #faf6ec !important; text-align: center; text-decoration: none; }
+.vvc-article .vvc-act a.vvc-give { background: #9cab3c; border-color: #9cab3c; color: #2e2735 !important; }
+
+/* List pages: each link is a flat tile; .vvc-tiles-2 puts them two across from 640px. */
+.vvc-article .vvc-tiles { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .vvc-article .vvc-tiles-2 { grid-template-columns: 1fr 1fr; } }
+.vvc-tiles li { margin: 0; }
+.vvc-article .vvc-tiles a { display: block; box-sizing: border-box; height: 100%; padding: 20px 24px; background: #fff; border: 1px solid #d9d2c2; border-radius: 10px; font-size: 1.15rem; line-height: 1.35; text-decoration: none; }
+.vvc-article .vvc-tiles a:hover { border-color: #9cab3c; color: #2e2735; }
+.vvc-tiles span { display: block; margin-bottom: 6px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #63566f; }
+
+/* Home polish from the design review. */
+.vvc-prose, .vvc-mission { padding: 72px 0; }
+@media (max-width: 767px) { .vvc-prose, .vvc-mission { padding: 48px 0; } }
+.vvc-mission > p { max-width: 46rem; }
+.header-actions .btn { text-transform: none !important; }
+
+/* Sections that hold an article: let the grid take its height from the content,
+   so wide screens do not leave empty rows above the footer. */
+.fluid-engine:has(.vvc-article) { grid-template-rows: none !important; grid-auto-rows: auto !important; row-gap: 0 !important; }
+
+/* Home hero: the first line is the page's h1 but keeps the size of the line below it.
+   Both buttons square, and full width on phones. */
+section[data-section-id="6a4436fe68e8482db83ec28e"] h1 { margin-bottom: 0.3em; font-size: clamp(2.05rem, 3.4vw, 3.6rem); line-height: 1.12; }
+section[data-section-id="6a4436fe68e8482db83ec28e"] .sqs-button-element--secondary { border-radius: 0 !important; border-width: 2px !important; }
+@media (max-width: 767px) { section[data-section-id="6a4436fe68e8482db83ec28e"] .fe-block:has(.sqs-block-button) { grid-column-start: 2 !important; grid-column-end: -2 !important; } }
+/* Home intro: space under its button before the next section. */
+section[data-section-id="6a42ac14a48c4d6377f136b1"] .content-wrapper { padding-bottom: 72px !important; }
+@media (min-width: 768px) { section[data-section-id="6a42ac14a48c4d6377f136b1"] h2 { white-space: nowrap !important; } }
+@media (max-width: 767px) { section[data-section-id="6a42ac14a48c4d6377f136b1"] .fe-block { grid-column-start: 2 !important; grid-column-end: -2 !important; } }
+
+/* Footer: heading lines up with the names, Terms stays on one line, and on phones
+   the blocks take their height from their content instead of fixed grid rows. */
+footer .fe-block-a4fa83d3092f4b8fe173 h4 { text-align: left !important; }
+footer .fe-block-331e5f7fffdf16395929 * { white-space: nowrap !important; }
+@media (max-width: 767px) { footer .fluid-engine { grid-template-rows: none !important; grid-auto-rows: auto !important; row-gap: 0 !important; } footer .fe-block { margin-bottom: 12px; } footer .fe-block-d70d16236bc6d43695c1, footer .fe-block-a099e6df894fcaac903a { margin-top: 20px; } }
+/* Privacy and Terms: one readable centred column, no lime panel. */
+#collection-6ad8d0cd20e13c3dbcf52943 .fe-block-b99e9da69f71cd7a6a0d, #collection-6ad8efd8178b1370283267e0 .fe-block-493eb8d4b059c87382e4 { display: none !important; }
+#collection-6ad8d0cd20e13c3dbcf52943 main .fluid-engine, #collection-6ad8efd8178b1370283267e0 main .fluid-engine { display: block !important; box-sizing: border-box; max-width: 46rem; margin: 0 auto; padding: 0 23px; }
+#collection-6ad8d0cd20e13c3dbcf52943 main .fe-block, #collection-6ad8efd8178b1370283267e0 main .fe-block { margin-bottom: 24px; }
+/* Donate on phones: heading readable, form right after the intro and full width. */
+@media (max-width: 767px) {
+  #collection-6a4d90de22c1d77b1ee9cff6 main .fluid-engine { display: flex !important; flex-direction: column; gap: 24px; padding: 0 23px; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main .fe-block { order: 4; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-f5a1da81"] { order: 5; aspect-ratio: 5 / 2; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] { order: 1; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1, #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-181290da"] h1 * { color: #2e2735 !important; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-67e43e04"] { order: 2; }
+  #collection-6a4d90de22c1d77b1ee9cff6 main [class*="fe-block-20770711"] { order: 3; }
+}
+/* Home hero h1 on phones: same size as the line below it. */
+@media (max-width: 767px) { section[data-section-id="6a4436fe68e8482db83ec28e"] h1 { font-size: 2.215rem; } }
+/* Footer legal links: sentence case like the other footer links. */
+footer a[href="/privacy"], footer a[href="/terms"] { display: inline-block; text-transform: lowercase; }
+footer a[href="/privacy"]::first-letter, footer a[href="/terms"]::first-letter { text-transform: uppercase; }
