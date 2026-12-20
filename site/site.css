@@ -257,3 +257,17 @@ section[data-section-id$="18a3"] .content-wrapper { padding-bottom: 72px !import
   .vvc-figwide::before { content: "Swipe sideways to see each table in full."; font-size: 0.85rem; color: #63566f; }
   footer .fe-block-a5d16fee126e2d12a891 { margin-bottom: 16px !important; }
 }
+
+/* Where We're Focused: photo and text on the same left and right edge as the heading. */
+@media (min-width: 768px) {
+  .fe-block-6783ea10b3150b99c03a { grid-column-start: 3 !important; grid-column-end: 11 !important; }
+  .fe-block-054a81800a23ec79f4e8 { grid-column-start: 12 !important; grid-column-end: -3 !important; }
+  .fe-block-054a81800a23ec79f4e8 .sqs-block-content { max-width: 42rem; }
+}
+/* Header: smaller logo on wider screens so the header takes less of the first screen. */
+@media (min-width: 768px) {
+  .header-title-logo a, .header-title-logo img { max-height: 96px !important; }
+  .header-announcement-bar-wrapper { padding-top: 12px !important; padding-bottom: 12px !important; }
+}
+/* Privacy and Terms: the title is the page's h1 at the old size. */
+#collection-6ad8d0cd20e13c3dbcf52943 main h1, #collection-6ad8efd8178b1370283267e0 main h1 { font-size: 2.3rem; line-height: 1.15; }
