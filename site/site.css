@@ -247,3 +247,13 @@ section[data-section-id$="18a3"] .content-wrapper { padding-bottom: 72px !import
   #collection-6a4d90de22c1d77b1ee9cff6 main .page-section .content-wrapper { padding-left: 0 !important; padding-right: 0 !important; }
 }
 #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h1, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h2, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h3, #collection-6a4d90de22c1d77b1ee9cff6 main .page-section:last-child .sqs-block-html h4 { font-size: 1.15rem !important; }
+
+/* Phone polish: room under the hero headline, less blank space above titles, a swipe hint on wide tables, even footer name spacing. */
+@media (max-width: 767px) {
+  section[data-section-id="6a4436fe68e8482db83ec28e"] .fe-block:has(.sqs-block-button) { position: relative; top: 16px; }
+  section[data-section-id="6a4436fe68e8482db83ec28e"] .content-wrapper { padding-bottom: 44px !important; }
+  section[data-section-id="6a42ac14a48c4d6377f136b1"] .fluid-engine { margin-top: -48px; }
+  .page-section:first-child .content-wrapper:has(.vvc-article) { padding-top: 16px !important; }
+  .vvc-figwide::before { content: "Swipe sideways to see each table in full."; font-size: 0.85rem; color: #63566f; }
+  footer .fe-block-a5d16fee126e2d12a891 { margin-bottom: 16px !important; }
+}
